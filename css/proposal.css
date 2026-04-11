@@ -10,10 +10,15 @@
 
 .title {
   text-align: center;
-  color: blue;
+  font-weight: bold;
+  font-size: xxx-large;
 }
 
 li {
   margin-top: 5px;
   margin-bottom: 5px;
+}
+
+body {
+  font-family: Roboto, sans-serif;
 }
