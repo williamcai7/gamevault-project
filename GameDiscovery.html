@@ -19,7 +19,7 @@
   
       <div id="nav-links">
         <a href="/index">Home</a>
-        <a href="/discover">Discover</a>
+        <a href="./GameDiscovery.html">Discover</a>
         <a href="/contact">Contact Us</a>
       </div>
   
@@ -41,7 +41,28 @@
         </div>
       </div>
     </nav>
+
+    <main class="discovery-page container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+          <h2 class="text-center">Game Discovery Survey</h2>
+
+          <!-- Plan is to use some sort of input method (text, check marks(?) to tailor)
+          next questions -->
+          <div class="mb-3">
+            <label for="genre" class="form-label">Favorite Genre?</label>
+            <div class="input-group gap-2">
+              <input type="text" class="form-control" placeholder="example: shooter">
+              <button type="button" class="btn btn-primary">Next</button>
+            </div>
+          </div>
+
+          <!-- Other questions are probably disabled by default and reenabled when 
+          we know what genre to show questions for -->
+        </div>
+      </div>
+    </main>
   </body>
 
-  
+
 </html>
