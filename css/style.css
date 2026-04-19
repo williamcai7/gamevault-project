@@ -115,12 +115,6 @@ nav a {
 /* Game Page Sytling Start */
 
 /* Trailer & HERO */
-.hero {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
 .trailer-box {
   width: 100%;
   height: 400px;
@@ -129,6 +123,10 @@ nav a {
   align-items: center;
   justify-content: center;
   margin-top: 5px;
+}
+
+.game-cover {
+  display: none;
 }
 
 .genres {
@@ -150,31 +148,6 @@ nav a {
   font-size: 2rem;
 }
 
-.btn-add {
-  background: blue;
-  border: none;
-  padding: 10px;
-  color: white;
-  width: 100%;
-  margin-bottom: 5px;
-}
-
-.btn-other {
-  background: green;
-  border: none;
-  padding: 10px;
-  color: white;
-  width: 100%;
-}
-
-/* Summary */
-
-/* Details */
-.details-grid {
-  display: grid;
-  gap: 10px;
-}
-
 /* Reviews */
 .review-container {
   display: flex;
@@ -188,45 +161,27 @@ nav a {
   width: 250px;
 }
 
-/* Discussion */
-.start-discussion {
-  width: 45%;
-  padding: 10px;
-  margin-bottom: 10px;
-  background: black;
-  color: white;
-  border: none;
-}
+/* Medium screens (≥768px) */
+@media (min-width: 768px) {
+  .game-page {
+    width: 90%;
+  }
 
-.thread {
-  border: 2px solid black;
-  padding: 10px;
-  margin-bottom: 10px;
+  .game-cover {
+    display: block;
+    width: 60%;
+    min-width: 250px;
+    max-height: 250px;
+  }
 
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: auto auto;
-}
+  .trailer-box {
+    width: 60%;
+    height: 600px;
+  }
 
-.thread a {
-  color: black;
-  text-decoration: none;
-}
-
-.thread p {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.date {
-  grid-column: 2;
-  grid-row: 1;
-  text-align: right;
-}
-
-.replies {
-  grid-column: 1;
-  grid-row: 2;
+  .game-info {
+    width: 35%;
+  }
 }
 
 /* Game Page Sytling End */

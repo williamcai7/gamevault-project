@@ -49,12 +49,13 @@
     <!-- NAVBAR  END -->
     <main class="game-page container-fluid">
         <!-- Trailer & HERO -->
-        <section class="hero">
+        <section class="hero row g-4">
             <div class="trailer-box">
                 <span>trailer play button or embeded goes here</span>
             </div>
 
             <div class="game-info">
+                <img src="img/game-cover.jpg" alt="Cyber Punk cover art" class="game-cover">
                 <h1>Cyber Punk</h1>
                 <p class="genres">Action. Adventure. Fighting.</p>
 
@@ -77,9 +78,9 @@
                     <i class="fa-solid fa-gamepad" aria-label="console"></i>
                 </div>
 
-                <div class="actions">
-                    <button class="btn-add">Add</button>
-                    <button class="btn-other">other action</button>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary">Add</button>
+                    <button class="btn btn-secondary">Other action</button>
                 </div>
             </div>
         </section>
@@ -103,11 +104,11 @@
         <!-- Details -->
         <section class="details">
             <h2>Details</h2>
-            <div class="details-grid">
-                <div><strong>Genre:</strong> Action, Adventure, Fighting</div>
-                <div><strong>Release:</strong> January 21, 2021</div>
-                <div><strong>Developer:</strong> UW INFO 340</div>
-                <div><strong>Publisher:</strong> Students of INFO 340</div>
+            <div class="row g-3">
+                <div class="col-12 col-md-6"><strong>Genre:</strong> Action, Adventure, Fighting</div>
+                <div class="col-12 col-md-6"><strong>Release:</strong> January 21, 2021</div>
+                <div class="col-12 col-md-6"><strong>Developer:</strong> UW INFO 340</div>
+                <div class="col-12 col-md-6"><strong>Publisher:</strong> Students of INFO 340</div>
             </div>
         </section>
 
@@ -141,30 +142,34 @@
         <section class="discussion">
             <h2>Discussion Board</h2>
 
-            <button class="start-discussion">Start a Discussion</button>
+            <button class="btn btn-dark w-100 mb-2">Start a Discussion</button>
 
-            <div class="thread">
-                <a href="#">
-                    <p><strong>Tips for early game?</strong></p>
-                </a>
-                <span class="date">posted on: 1/2/21</span>
-                <span class="replies">24 replies</span>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>Tips for early game?</strong>
+                        <small class="text-muted">1/2/21</small>
+                    </div>
+                    <small class="text-muted">24 replies</small>
+                </div>
             </div>
-
-            <div class="thread">
-                <a href="#">
-                    <p><strong>HELLLLLP?</strong></p>
-                </a>
-                <span class="date">posted on: 1/2/21</span>
-                <span class="replies">18 replies</span>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>Update coming soon?</strong>
+                        <small class="text-muted">1/2/21</small>
+                    </div>
+                    <small class="text-muted">24 replies</small>
+                </div>
             </div>
-
-            <div class="thread">
-                <a href="#">
-                    <p><strong>Update coming soon?</strong></p>
-                </a>
-                <span class="date">posted on: 1/3/21</span>
-                <span class="replies">7 replies</span>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>HELLLLLP?</strong>
+                        <small class="text-muted">1/2/21</small>
+                    </div>
+                    <small class="text-muted">24 replies</small>
+                </div>
             </div>
         </section>
     </main>
