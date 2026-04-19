@@ -1,4 +1,13 @@
 /* --------- MOBILE FIRST --------- */
+/* Overall Website Styling */
+h1,
+h2 {
+  margin-bottom: 10px;
+}
+
+hr {
+  border-color: black;
+}
 
 /* Navbar Styling Start */
 nav {
@@ -75,6 +84,7 @@ nav a {
   nav a {
     font-size: 1.5rem;
   }
+
   #search-bar {
     display: flex;
     margin: auto;
@@ -101,3 +111,122 @@ nav a {
 }
 
 /* Navbar Styling end */
+
+/* Game Page Sytling Start */
+
+/* Trailer & HERO */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.trailer-box {
+  width: 100%;
+  height: 400px;
+  background: pink;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+.genres {
+  font-size: 0.8rem;
+}
+
+.rating span {
+  font-size: 0.8rem;
+}
+
+.price {
+  margin: 0 5 0 5;
+  font-size: 1.5rem;
+}
+
+.platforms i {
+  margin: 8px;
+  border-radius: 5px;
+  font-size: 2rem;
+}
+
+.btn-add {
+  background: blue;
+  border: none;
+  padding: 10px;
+  color: white;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.btn-other {
+  background: green;
+  border: none;
+  padding: 10px;
+  color: white;
+  width: 100%;
+}
+
+/* Summary */
+
+/* Details */
+.details-grid {
+  display: grid;
+  gap: 10px;
+}
+
+/* Reviews */
+.review-container {
+  display: flex;
+  gap: 15px;
+}
+
+.review {
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid black;
+  width: 250px;
+}
+
+/* Discussion */
+.start-discussion {
+  width: 45%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: black;
+  color: white;
+  border: none;
+}
+
+.thread {
+  border: 2px solid black;
+  padding: 10px;
+  margin-bottom: 10px;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+}
+
+.thread a {
+  color: black;
+  text-decoration: none;
+}
+
+.thread p {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.date {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+}
+
+.replies {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* Game Page Sytling End */
