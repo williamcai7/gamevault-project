@@ -269,103 +269,64 @@ nav a {
  
 /* Profile Header */
 .profile-header {
-  display: flex;
-  gap: 1.5rem;
-  padding: 1rem 0;
-}
- 
-.profile-name-row {
-  display: flex;
-  gap: 0.6rem;
-  margin-bottom: 2px;
-}
- 
-.profile-icon {
-  font-size: 2rem;
-}
- 
-.profile-username {
-  font-size: 1.6rem;
-  margin-bottom: 0;
-}
- 
-.profile-joined {
-  margin-bottom: .5rem;
-}
- 
-.profile-stats {
-  display: flex;
-  gap: 1.5rem;
-}
- 
-.stat-item {
-  display: flex;
+  display:flex;
   flex-direction: column;
-  align-items: center;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 8px 16px;
-  min-width: 70px;
-}
- 
-.stat-number {
-  font-size: 1.4rem;
-  font-weight: 700;
-}
- 
-/* Games Played Grid */
-.games-played h2 {
-  margin-bottom: 1rem;
-}
- 
-.played-card {
-  border: 1px solid #e0e0e0;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #fff;
-  display: flex;
-  flex-direction: column;
-}
- 
-.played-card-img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-}
- 
-.played-card-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
- 
-.played-card-body {
-  padding: 0.75rem;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
- 
-.played-card-title {
-  font-size: 1.1rem;
-  margin-bottom: 2px;
-  font-weight: 600;
+  border-bottom: 1px solid #ddd;
 }
 
-/* Add Game Card */
-.played-card--add {
-  height: 100%;
-  border: 2px dashed #ccc;
-  background: #fafafa;
-  align-items: center;
-  justify-content: center;
-  min-height: 180px;
+
+.profile-header .row {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 1rem;
+}
+
+.header-number {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+ 
+/* Games Played Grid */
+.game-cards .col-12 {
+  display: flex;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.game-card-body {
+  flex-grow: 1;
+}
+
+.game-card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
 }
  
+.game-card-img img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+
+.add-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
  
 /* Footer */
- 
 .site-footer {
+  margin-top: 2rem;
   background: #111;
   padding: 2.5rem 0 1rem;
 }

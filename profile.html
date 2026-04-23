@@ -12,7 +12,6 @@
 </head>
 
 <body>
-  <!-- NAVBAR START -->
   <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3">
     <!-- Left part of navbar -->
     <a class="navbar-brand d-flex align-items-center gap-2" href="/index">
@@ -46,81 +45,90 @@
       </div>
     </div>
   </nav>
-  <!-- NAVBAR END -->
 
-  <main class="profile-page container py-4">
+  <main class="profile-page container">
+    <!-- Profile header with user info -->
+    <header class="profile-header">
+      <h2>John Doe</h2>
+      <p class="text-muted">Joined April 2026</p>
 
-    <!-- Profile Header -->
-    <section class="profile-header">
-      <div class="profile-info">
-        <div class="profile-name-row">
-          <i class="fa fa-user-circle profile-icon" aria-label="profile avatar"></i>
-          <h1 class="profile-username">John Doe</h1>
+      <div class="row">
+        <div class="col">
+          <p class="header-number">8</p>
+          <p>Games</p>
         </div>
-        <p class="profile-joined">Member since April 2026</p>
-        <div class="profile-stats">
-          <div class="stat-item">
-            <span class="stat-number">12</span>
-            <span class="stat-name">Games Played</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">3</span>
-            <span class="stat-name">Reviews</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">5</span>
-            <span class="stat-name">Discussions</span>
-          </div>
+        <div class="col">
+          <p class="header-number">4</p>
+          <p>Reviews</p>
+        </div>
+        <div class="col">
+          <p class="header-number">5</p>
+          <p>Comments</p>
         </div>
       </div>
-    </section>
+    </header>
 
-    <hr />
-
-    <!-- Games Played Section -->
+    <!-- Games played section -->
     <section class="games-played">
-      <h2>Games You've Played</h2>
+      <h3>Games You've Played</h3>
 
-      <div class="row g-3">
+      <div class="game-cards row g-3">
 
-        <div class="col-6 col-md-4 col-lg-3">
-          <div class="played-card">
-            <div class="played-card-img">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="game-card">
+            <div class="game-card-img">
               <img src="img/game-cover.jpg" alt="Cyber Punk cover art" />
             </div>
-            <div class="played-card-body">
-              <p class="played-card-title ">Cyber Punk</p>
-              <span>Action Adventure</span>
+            <div class="game-card-body">
+              <p class="game-card-title">Cyber Punk</p>
+              <p>Action. Adventure. Fighting.</p>
+              <div class="rating">
+                <i class="fa-solid fa-star" aria-label="full star"></i>
+                <i class="fa-solid fa-star" aria-label="full star"></i>
+                <i class="fa-solid fa-star" aria-label="full star"></i>
+                <i class="fa-solid fa-star" aria-label="full star"></i>
+                <i class="fa-solid fa-star-half-stroke" aria-label="half star"></i>
+                <span>4.5 (1234 reviews)</span>
+              </div>
               <a href="./GamePage.html" class="btn btn-dark btn-sm w-100 mt-2">View Game</a>
             </div>
           </div>
         </div>
 
-        <div class="col-6 col-md-4 col-lg-3">
-          <div class="played-card">
-            <div class="played-card-img">
-              <img/>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="game-card">
+            <div class="game-card-img">
+              <img src="img/logo.png" alt="Logo placeholder" />
             </div>
-            <div class="played-card-body">
-              <p class="played-card-title ">Game Title</p>
-              <span>RPG Fantasy</span>
+            <div class="game-card-body">
+              <p class="game-card-title ">Second Game</p>
+              <p>Action. Adventure. Fighting.</p>
+              <div class="rating">
+                <i class="fa-solid fa-star" aria-label="full star"></i>
+                <i class="fa-solid fa-star" aria-label="full star"></i>
+                <i class="fa-solid fa-star" aria-label="full star"></i>
+                <i class="fa-solid fa-star" aria-label="full star"></i>
+                <i class="fa-solid fa-star-half-stroke" aria-label="half star"></i>
+                <span>4.5 (1234 reviews)</span>
+              </div>
               <a href="./GamePage.html" class="btn btn-dark btn-sm w-100 mt-2">View Game</a>
             </div>
           </div>
         </div>
 
-        <div class="col-6 col-md-4 col-lg-3">
-          <a href="./GameDiscovery.html" class="played-card played-card--add">
+        <div class="col-12 col-md-6 col-lg-4">
+          <a href="./GameDiscovery.html" class="add-card">
             <i class="fa-solid fa-plus fa-2x"></i>
             <span>Add a Game</span>
           </a>
         </div>
-      </div>
+      </div>  
     </section>
-    <hr />
   </main>
 
-  <!-- FOOTER START -->
+
+
+  <!-- Footer-->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -145,7 +153,6 @@
       </div>
     </div>
   </footer>
-  <!-- FOOTER END -->
 </body>
 
 </html>
