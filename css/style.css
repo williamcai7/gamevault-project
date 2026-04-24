@@ -122,7 +122,6 @@ nav a {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 5px;
 }
 
 .game-cover {
@@ -131,6 +130,15 @@ nav a {
 
 .genres {
   font-size: 0.8rem;
+}
+
+.game-info {
+    text-align: center;
+}
+
+.game-cover {
+    display: block;
+    margin: 0 auto;
 }
 
 .rating span {
