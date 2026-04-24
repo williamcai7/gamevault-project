@@ -9,6 +9,12 @@ hr {
   border-color: black;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 /* Navbar Styling Start */
 nav {
   display: flex;
@@ -537,11 +543,6 @@ nav a {
 }
 
 /* Discovery page */
-.game-discovery-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
 
 .discovery-page {
   flex: 1;
