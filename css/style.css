@@ -536,7 +536,20 @@ nav a {
   text-decoration: none;
 }
 
- 
+/* Discovery page */
+.game-discovery-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.discovery-page {
+  flex: 1;
+}
+
+/* discovery page end  */
+
+
 /* Footer */
 .site-footer {
   margin-top: 2rem;
