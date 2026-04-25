@@ -28,7 +28,7 @@
     <div class="nav-right">
       <div id="search-bar">
         <label for="site-search" class="visually-hidden">Search the site</label>
-        <input type="text" placeholder="Search...">
+        <input id="site-search" type="text" placeholder="Search...">
         <button aria-label="search"><i class="fa fa-search"></i></button>
       </div>
 
@@ -45,14 +45,14 @@
     <main class="discovery-page container py-5">
       <div class="row justify-content-center">
         <div class="col-lg-7 col-md-9">
-          <h2 class="text-center">Game Discovery Survey</h2>
+          <h1 class="text-center">Game Discovery Survey</h1>
 
           <!-- Plan is to use some sort of input method (text, check marks(?) to tailor)
           next questions -->
           <div class="mb-3">
-            <label for="genre" class="form-label">Favorite Genre?</label>
+            <label for="genre-input" class="form-label">Favorite Genre?</label>
             <div class="input-group gap-2">
-              <input type="text" class="form-control" placeholder="example: shooter">
+              <input id="genre-input" type="text" class="form-control" placeholder="example: shooter">
               <button type="button" class="btn btn-primary">Next</button>
             </div>
           </div>
