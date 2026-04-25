@@ -548,6 +548,10 @@ nav a {
   flex: 1;
 }
 
+.discovery-page h1 {
+  font-size: 1.5em;
+}
+
 /* discovery page end  */
 
 /* Contact us css */
