@@ -585,7 +585,7 @@ nav a {
   height: 60px;
 }
  
-.footer-links h4 {
+.footer-links .footer-heading-style {
   color: #fff;
   font-size: 0.95rem;
   margin-bottom: 0.6rem;
