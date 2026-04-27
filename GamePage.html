@@ -12,7 +12,7 @@
 </head>
 
 <body>
-      <!-- Nav Bar -->
+  <!-- Nav Bar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3">
     <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
       <img src="img/logo.png" alt="Website logo of a joystick and a controller">
@@ -28,147 +28,152 @@
 
     <div class="nav-right">
       <div id="search-bar">
-        <label for="site-search" class="visually-hidden">Search the site</label>
-        <input id="site-search" type="text" placeholder="Search...">
-        <button aria-label="search"><i class="fa fa-search"></i></button>
+        <input type="text" placeholder="Search...">
+        <button aria-label="Search">
+          <i class="fa fa-search" aria-hidden="true"></i>
+        </button>
       </div>
 
       <div id="hamburger-menu">
-        <a href="#" aria-label="menu"><i class="fa fa-bars"></i></a>
+        <a href="#" aria-label="Menu">
+          <i class="fa fa-bars" aria-hidden="true"></i>
+        </a>
       </div>
 
       <div id="profile">
-        <a href="profile.html" aria-label="profile"><i class="fa fa-user-circle"></i></a>
+        <a href="profile.html" aria-label="Profile">
+          <i class="fa fa-user-circle" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
   </nav>
-    <!-- NAVBAR  END -->
-    <main class="game-page container-fluid">
-        <!-- Trailer & HERO -->
-        <section class="hero row g-4">
-            <div class="trailer-box">
-                <span>trailer play button or embeded goes here</span>
-            </div>
+  <!-- NAVBAR END -->
 
-            <div class="game-info">
-                <img src="img/game-cover.jpg" alt="Cyber Punk cover art" class="game-cover">
-                <h1>Cyber Punk</h1>
-                <p class="genres">Action. Adventure. Fighting.</p>
+  <main class="game-page container-fluid">
+    <!-- Trailer & HERO -->
+    <section class="hero row g-4">
+      <div class="trailer-box">
+        <span>trailer play button or embeded goes here</span>
+      </div>
 
-                <div class="rating">
-                    <i class="fa-solid fa-star" aria-label="full star"></i>
-                    <i class="fa-solid fa-star" aria-label="full star"></i>
-                    <i class="fa-solid fa-star" aria-label="full star"></i>
-                    <i class="fa-solid fa-star" aria-label="full star"></i>
-                    <i class="fa-solid fa-star-half-stroke" aria-label="half star"></i>
-                    <span>4.5 (1234 reviews)</span>
-                </div>
+      <div class="game-info">
+        <img src="img/game-cover.jpg" alt="Cyber Punk cover art" class="game-cover">
+        <h1>Cyber Punk</h1>
+        <p class="genres">Action. Adventure. Fighting.</p>
 
-                <div class="price">$12.34</div>
+        <div class="rating" role="img" aria-label="Rating: 4.5 out of 5 stars">
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+            <span>4.5 (1234 reviews)</span>
+        </div>
 
-                <div class="platforms">
-                    <i class="fa-brands fa-windows" aria-label="windows"></i>
-                    <i class="fa-brands fa-steam" aria-label="steam"></i>
-                    <i class="fa-brands fa-xbox" aria-label="xbox"></i>
-                    <i class="fa-brands fa-playstation" aria-label="playstation"></i>
-                    <i class="fa-solid fa-gamepad" aria-label="console"></i>
-                </div>
+        <div class="platforms" role="img" aria-label="Available on Windows, Steam, Xbox, PlayStation, and console">
+            <i class="fa-brands fa-windows" aria-hidden="true"></i>
+            <i class="fa-brands fa-steam" aria-hidden="true"></i>
+            <i class="fa-brands fa-xbox" aria-hidden="true"></i>
+            <i class="fa-brands fa-playstation" aria-hidden="true"></i>
+            <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+        </div>
 
-                <div class="d-grid gap-2">
-                    <button class="btn btn-primary">Add</button>
-                    <button class="btn btn-secondary">Other action</button>
-                </div>
-            </div>
-        </section>
+        <div class="d-grid gap-2">
+          <button class="btn btn-primary">Add</button>
+          <button class="btn btn-secondary">Other action</button>
+        </div>
+      </div>
+    </section>
 
-        <hr />
+    <hr />
 
-        <!-- Summary -->
-        <section class="summary">
-            <h2>Summary</h2>
-            <p>
-                Cyberpunk 2077 is a 2020 action role-playing game developed by CD
-                Projekt Red and published by CD Projekt. Based on Mike Pondsmith's
-                Cyberpunk tabletop game series, the plot is set in the fictional
-                metropolis of Night City in California, within the dystopian Cyberpunk
-                universe.
-            </p>
-        </section>
+    <!-- Summary -->
+    <section class="summary">
+      <h2>Summary</h2>
+      <p>
+        Cyberpunk 2077 is a 2020 action role-playing game developed by CD
+        Projekt Red and published by CD Projekt. Based on Mike Pondsmith's
+        Cyberpunk tabletop game series, the plot is set in the fictional
+        metropolis of Night City in California, within the dystopian Cyberpunk
+        universe.
+      </p>
+    </section>
 
-        <hr />
+    <hr />
 
-        <!-- Details -->
-        <section class="details">
-            <h2>Details</h2>
-            <div class="row g-3">
-                <div class="col-12 col-md-6"><strong>Genre:</strong> Action, Adventure, Fighting</div>
-                <div class="col-12 col-md-6"><strong>Release:</strong> January 21, 2021</div>
-                <div class="col-12 col-md-6"><strong>Developer:</strong> UW INFO 340</div>
-                <div class="col-12 col-md-6"><strong>Publisher:</strong> Students of INFO 340</div>
-            </div>
-        </section>
+    <!-- Details -->
+    <section class="details">
+      <h2>Details</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6"><strong>Genre:</strong> Action, Adventure, Fighting</div>
+        <div class="col-12 col-md-6"><strong>Release:</strong> January 21, 2021</div>
+        <div class="col-12 col-md-6"><strong>Developer:</strong> UW INFO 340</div>
+        <div class="col-12 col-md-6"><strong>Publisher:</strong> Students of INFO 340</div>
+      </div>
+    </section>
 
-        <hr />
+    <hr />
 
-        <!-- Reviews -->
-        <section class="reviews">
-            <h2>Recent Reviews</h2>
+    <!-- Reviews -->
+    <section class="reviews">
+      <h2>Recent Reviews</h2>
 
-            <div class="review-container">
-                <div class="review">
-                    <p><strong>PlayerOne</strong></p>
-                    <p>Great game, really fun and engaging.</p>
-                </div>
+      <div class="review-container">
+        <div class="review">
+          <p><strong>PlayerOne</strong></p>
+          <p>Great game, really fun and engaging.</p>
+        </div>
 
-                <div class="review">
-                    <p><strong>PlayerTwo</strong></p>
-                    <p>I've never tried this game before but it looks cool.</p>
-                </div>
+        <div class="review">
+          <p><strong>PlayerTwo</strong></p>
+          <p>I've never tried this game before but it looks cool.</p>
+        </div>
 
-                <div class="review">
-                    <p><strong>PlayerThree</strong></p>
-                    <p>I've never tried this game before but it looks cool.</p>
-                </div>
-            </div>
-        </section>
+        <div class="review">
+          <p><strong>PlayerThree</strong></p>
+          <p>I've never tried this game before but it looks cool.</p>
+        </div>
+      </div>
+    </section>
 
-        <hr />
+    <hr />
 
-        <!-- Discussion -->
-        <section class="discussion">
-            <h2>Discussion Board</h2>
+    <!-- Discussion -->
+    <section class="discussion">
+      <h2>Discussion Board</h2>
 
-            <button class="btn btn-dark w-100 mb-2">Start a Discussion</button>
+      <button class="btn btn-dark w-100 mb-2">Start a Discussion</button>
 
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <strong>Tips for early game?</strong>
-                        <small class="text-muted">1/2/21</small>
-                    </div>
-                    <small class="text-muted">24 replies</small>
-                </div>
-            </div>
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <strong>Update coming soon?</strong>
-                        <small class="text-muted">1/2/21</small>
-                    </div>
-                    <small class="text-muted">24 replies</small>
-                </div>
-            </div>
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <strong>HELLLLLP?</strong>
-                        <small class="text-muted">1/2/21</small>
-                    </div>
-                    <small class="text-muted">24 replies</small>
-                </div>
-            </div>
-        </section>
-    </main>
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <strong>Tips for early game?</strong>
+            <small class="text-muted">1/2/21</small>
+          </div>
+          <small class="text-muted">24 replies</small>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <strong>Update coming soon?</strong>
+            <small class="text-muted">1/2/21</small>
+          </div>
+          <small class="text-muted">24 replies</small>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <strong>HELLLLLP?</strong>
+            <small class="text-muted">1/2/21</small>
+          </div>
+          <small class="text-muted">24 replies</small>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
-
 </html>
