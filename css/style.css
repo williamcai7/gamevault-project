@@ -501,6 +501,24 @@ nav a {
 .footer-links ul a:hover {
   color: #fff;
 }
+
+.footer-tagline {
+  color: #999;
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.footer-divider {
+  border-color: #333;
+  margin-top: 2rem;
+}
+
+.footer-copyright {
+  color: #666;
+  font-size: 0.8rem;
+  text-align: center;
+  padding-bottom: 1rem;
+}
  /* Footer End */
  
 /* Game Page Styling End */

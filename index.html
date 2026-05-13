@@ -12,35 +12,44 @@
   </head>
 <body>
 
-      <!-- Nav Bar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3">
-    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-      <img src="img/logo.png" alt="Website logo of a joystick and a controller">
-    </a>
+<!-- Nav Bar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3">
+  <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+    <img src="img/logo.png" alt="Website logo of a joystick and a controller">
+  </a>
 
-    <div id="nav-links">
-      <header><a href="index.html">Game Vault</a></header>
-      <a href="GameDiscovery.html">Discover</a>
-      <a href="contactus.html">Contact Us</a>
+  <div id="nav-links">
+    <header><a href="index.html">Game Vault</a></header>
+    <a href="GameDiscovery.html">Discover</a>
+    <a href="contactus.html">Contact Us</a>
+  </div>
+
+  <div class="nav-spacer"></div>
+
+  <div class="nav-right">
+    <div id="search-bar">
+      <input type="text" placeholder="Search...">
+      <button>
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <span class="visually-hidden">Search</span>
+      </button>
     </div>
 
-    <div class="nav-spacer"></div>
-
-    <div class="nav-right">
-      <div id="search-bar">
-        <input type="text" placeholder="Search...">
-        <button aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
-      </div>
-
-      <div id="hamburger-menu">
-        <a href="#" aria-label="Menu"><i class="fa fa-bars" aria-hidden="true"></i></a>
-      </div>
-
-      <div id="profile">
-        <a href="profile.html" aria-label="Profile"><i class="fa fa-user-circle" aria-hidden="true"></i></a>
-      </div>
+    <div id="hamburger-menu">
+      <a href="#">
+        <i class="fa fa-bars" aria-hidden="true"></i>
+        <span class="visually-hidden">Menu</span>
+      </a>
     </div>
-  </nav>
+
+    <div id="profile">
+      <a href="profile.html">
+        <i class="fa fa-user-circle" aria-hidden="true"></i>
+        <span class="visually-hidden">Profile</span>
+      </a>
+    </div>
+  </div>
+</nav>
 
 <main>
   <!-- Hero -->
@@ -166,7 +175,7 @@
     <div class="container px-3">
       <div class="footer-grid">
         <div>
-          <p style="color:#999; font-size:0.85rem; margin-top:0.75rem;">
+          <p class="footer-tagline">
             Your personal game discovery platform.
           </p>
         </div>
@@ -188,8 +197,8 @@
             <li><a href="#">Terms of Service</a></li>
           </ul>
         </div>
-        <hr style="border-color:#333; margin-top:2rem;" />
-        <p style="color:#666; font-size:0.8rem; text-align:center; padding-bottom:1rem;">
+        <hr class="footer-divider" />
+        <p class="footer-copyright">
           © 2026 GameVault. All rights reserved.
         </p>
       </div>
