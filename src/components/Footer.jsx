@@ -3,39 +3,32 @@ import { Link } from 'react-router';
 
 
 export function Footer() {
-return <footer class="site-footer">
-    <div class="container px-3">
-      <div class="footer-grid">
+return <footer className="site-footer">
+    <div className="container px-3">
+      <div className="footer-grid">
         <div>
-          <p class="footer-tagline">
+          <p className="footer-tagline">
             Your personal game discovery platform.
           </p>
         </div>
-        <div class="footer-links">
+        <div className="footer-links">
           <h2>Browse</h2>
           <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Discover</a></li>
-            <li><a href="#">Top Rated</a></li>
-            <li><a href="#">New Releases</a></li>
-
-            <li><NavLink to=""></NavLink></li>
-            <li><a href="#">New Releases</a></li>
-            <li><a href="#">New Releases</a></li>
-            <li><a href="#">New Releases</a></li>
+            <li><NavLink to="/index">Home</NavLink></li>
+            <li><NavLink to="/gamediscovery">Discover</NavLink></li>
           </ul>
         </div>
-        <div class="footer-links">
+        <div className="footer-links">
           <h2>Company</h2>
           <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Contact</a></li>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Service</a></li>
+            <li><NavLink to="/aboutus">About Us</NavLink></li>
+            <li><NavLink to="/contactus">Contact Us</NavLink></li>
+            <li><NavLink to="/privacypolicy">Privacy Policy</NavLink></li>
+            <li><NavLink to="/terms">Terms Of Service</NavLink></li>
           </ul>
         </div>
-        <hr class="footer-divider" />
-        <p class="footer-copyright">
+        <hr className="footer-divider" />
+        <p className="footer-copyright">
           © 2026 GameVault. All rights reserved.
         </p>
       </div>
