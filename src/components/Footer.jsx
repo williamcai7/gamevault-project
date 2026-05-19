@@ -1,8 +1,8 @@
 import React from "react";
-import { Link } from 'react-router';
+import { NavLink } from 'react-router';
 
 
-export function Footer() {
+export default function Footer() {
 return <footer className="site-footer">
     <div className="container px-3">
       <div className="footer-grid">
