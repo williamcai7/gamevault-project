@@ -2,6 +2,8 @@ import React from 'react'; //import React Component
 import { Routes, Route, Navigate } from "react-router";
 
 import Navbar from "./components/Navbar";
+import Footer from './components/Footer';
+import GamePage from './components/GamePage';
 
 // page Component imports
 
@@ -11,7 +13,7 @@ function App(props) {
     <div>
       <Navbar />
       <Routes>
-        <Route path='*' element={<GamePage></GamePage>}></Route>
+        <Route path='*' element={<Navigate to='/gamediscovery'/>}></Route>
         <Route path='contactus' element={<GamePage></GamePage>}></Route>
         <Route path='games' element={<GamePage></GamePage>}>
           <Route path=':gameName' element={<GamePage></GamePage>}></Route>
@@ -19,6 +21,8 @@ function App(props) {
         <Route path='profile' element={<GamePage></GamePage>}></Route>
         <Route path='gamediscovery' element={<GamePage></GamePage>}></Route>
       </Routes>
+
+      <Footer/>
     </div>
   );
 }
