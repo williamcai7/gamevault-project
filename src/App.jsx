@@ -11,13 +11,13 @@ function App(props) {
     <div>
       <Navbar />
       <Routes>
-        <Route path='*' element={}></Route>
-        <Route path='contactus' element={}></Route>
-        <Route path='games' element={}>
-          <Route path=':gameName' element={}></Route>
+        <Route path='*' element={<GamePage></GamePage>}></Route>
+        <Route path='contactus' element={<GamePage></GamePage>}></Route>
+        <Route path='games' element={<GamePage></GamePage>}>
+          <Route path=':gameName' element={<GamePage></GamePage>}></Route>
         </Route>
-        <Route path='profile' element={}></Route>
-        <Route path='gamediscovery' element={}></Route>
+        <Route path='profile' element={<GamePage></GamePage>}></Route>
+        <Route path='gamediscovery' element={<GamePage></GamePage>}></Route>
       </Routes>
     </div>
   );
