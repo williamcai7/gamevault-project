@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from './components/Footer';
 import GamePage from './components/GamePage';
 import ContactUsPage from './components/Contactus';
+import HomePage from './pages/HomePage';
 
 // page Component imports
 
@@ -14,6 +15,7 @@ function App(props) {
     <div>
       <Navbar />
       <Routes>
+        <Route path='/' element={<HomePage />}></Route>
         <Route path='*' element={<Navigate to='/contactus'/>}></Route>
         <Route path='contactus' element={<ContactUsPage></ContactUsPage>}></Route>
         <Route path='games/:gameId' element={<GamePage></GamePage>}>
