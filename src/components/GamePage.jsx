@@ -4,6 +4,14 @@ import { useParams } from "react-router";
 // Game data
 import gameData from "../data/rawg_games.json";
 
+const platformIcons = {
+  pc: "fa-windows",
+  xbox: "fa-xbox",
+  playstation: "fa-playstation",
+  steam: "fa-steam",
+  nintendo: "fa-gamepad",
+};
+
 // Helper function for propagating number of stars based on rating
 function addStars(rating) {
   const fullStars = Math.floor(rating);
@@ -90,12 +98,17 @@ function GamePage() {
             </span>
           </div>
 
-          <div className="platforms" role="img" aria-label="Available on Windows, Steam, Xbox, PlayStation, and console">
-            <i className="fa-brands fa-windows" aria-hidden="true"></i>
-            <i className="fa-brands fa-steam" aria-hidden="true"></i>
-            <i className="fa-brands fa-xbox" aria-hidden="true"></i>
-            <i className="fa-brands fa-playstation" aria-hidden="true"></i>
-            <i className="fa-solid fa-gamepad" aria-hidden="true"></i>
+          <div className="platforms" role="img" aria-label={`Available on ${game.parent_platforms.map(p => p.platform.name).join(", ")}`}>
+            {game.parent_platforms.map(({ platform }) => {
+              const icon = platformIcons[platform.slug];
+              return (
+                <i
+                  key={platform.id}
+                  className={`fa-brands ${icon}`}
+                  aria-hidden="true"
+                />
+              );
+            })}
           </div>
 
           <div className="d-grid gap-2">
