@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams } from "react-router";
 
 // Game data
-import gameData from "../data/rawg_games.json";
+import gameData from "../data/10games.json";
 
 const platformIcons = {
   pc: "fa-windows",
@@ -130,9 +130,8 @@ function GamePage() {
       </section>
 
       <hr />
-      {/* Current data set doesn't contain a game summary */}
       {/* Summary */}
-      {/* <section className="summary">
+      <section className="summary">
         <h2>Summary</h2>
 
         <p>
@@ -140,7 +139,7 @@ function GamePage() {
         </p>
       </section>
 
-      <hr /> */}
+      <hr />
 
       {/* Details */}
       <section className="details">
@@ -161,16 +160,15 @@ function GamePage() {
             {game.released || "To be released"}
           </div>
           
-          {/* data doesn't not contain devs or publishers */}
-          {/* <div className="col-12 col-md-6">
+          <div className="col-12 col-md-6">
             <strong>Developer:</strong>{" "}
             {game.developer}
-          </div> */}
+          </div>
 
-          {/* <div className="col-12 col-md-6">
+          <div className="col-12 col-md-6">
             <strong>Publisher:</strong>{" "}
             {game.publisher}
-          </div> */}
+          </div>
 
         </div>
 
@@ -179,7 +177,7 @@ function GamePage() {
       <hr />
 
       {/* Reviews */}
-      {/* <section className="reviews">
+      <section className="reviews">
 
         <h2>Recent Reviews</h2>
 
@@ -206,10 +204,10 @@ function GamePage() {
 
       </section>
 
-      <hr /> */}
+      <hr />
 
       {/* Discussion */}
-      {/* <section className="discussion">
+      <section className="discussion">
 
         <h2>Discussion Board</h2>
 
@@ -244,7 +242,7 @@ function GamePage() {
           </div>
         ))}
 
-      </section> */}
+      </section>
 
     </main>
   );
