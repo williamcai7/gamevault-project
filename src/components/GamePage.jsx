@@ -1,11 +1,14 @@
 import React from 'react';
 import { useParams } from "react-router";
 
+// Game data
+import gameData from "../data/rawg_games.json";
+
 function GamePage() {
   const { gameId } = useParams();
 
-  const game = games.find(
-    (g) => g.id === gameId
+  const game = gameData.games.find(
+    (g) => g.id === Number(gameId)
   );
 
   if (!game) {
@@ -18,13 +21,22 @@ function GamePage() {
       <section className="hero row g-4">
 
         <div className="trailer-box">
-          <span>Trailer play button or embeded goes here</span>
+          {/* <span>Trailer play button or embeded goes here</span> */}
+          {/* Temperoaray use a random game image instead of game trailer */}
+
+          {game.short_screenshots?.[1] && (
+            <img
+              src={game.short_screenshots[1].image}
+              alt={`${game.name} screenshot`}
+              className="img-fluid"
+            />
+          )}
         </div>
 
         <div className="game-info">
 
           <img
-            src={game.cover}
+            src={game.background_image}
             alt={`${game.name} cover art`}
             className="game-cover"
           />
@@ -32,7 +44,7 @@ function GamePage() {
           <h1>{game.name}</h1>
 
           <p className="genres">
-            {game.genres.join(" • ")} {/*eg: Action. Adventure. Fighting. */}
+            {game.genres?.map((genre) => genre.name).join(" • ")} {/*eg: Action. Adventure. Fighting. */}
           </p>
 
           <div
@@ -47,7 +59,7 @@ function GamePage() {
             <i className="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
 
             <span>
-              {game.rating} ({game.reviewCount} reviews)
+              {game.rating} ({game.reviews_count} reviews)
             </span>
           </div>
 
@@ -74,9 +86,9 @@ function GamePage() {
       </section>
 
       <hr />
-
+      {/* Current data set doesn't contain a game summary */}
       {/* Summary */}
-      <section className="summary">
+      {/* <section className="summary">
         <h2>Summary</h2>
 
         <p>
@@ -84,7 +96,7 @@ function GamePage() {
         </p>
       </section>
 
-      <hr />
+      <hr /> */}
 
       {/* Details */}
       <section className="details">
@@ -95,23 +107,26 @@ function GamePage() {
 
           <div className="col-12 col-md-6">
             <strong>Genre:</strong>{" "}
-            {game.genres.join(", ")}
+            {game.genres
+              ?.map((genre)=>genre.name)
+              .join(", ")}
           </div>
 
           <div className="col-12 col-md-6">
             <strong>Release:</strong>{" "}
-            {game.release}
+            {game.released || "To be released"}
           </div>
-
-          <div className="col-12 col-md-6">
+          
+          {/* data doesn't not contain devs or publishers */}
+          {/* <div className="col-12 col-md-6">
             <strong>Developer:</strong>{" "}
             {game.developer}
-          </div>
+          </div> */}
 
-          <div className="col-12 col-md-6">
+          {/* <div className="col-12 col-md-6">
             <strong>Publisher:</strong>{" "}
             {game.publisher}
-          </div>
+          </div> */}
 
         </div>
 
@@ -120,7 +135,7 @@ function GamePage() {
       <hr />
 
       {/* Reviews */}
-      <section className="reviews">
+      {/* <section className="reviews">
 
         <h2>Recent Reviews</h2>
 
@@ -147,10 +162,10 @@ function GamePage() {
 
       </section>
 
-      <hr />
+      <hr /> */}
 
       {/* Discussion */}
-      <section className="discussion">
+      {/* <section className="discussion">
 
         <h2>Discussion Board</h2>
 
@@ -185,7 +200,7 @@ function GamePage() {
           </div>
         ))}
 
-      </section>
+      </section> */}
 
     </main>
   );
