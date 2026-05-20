@@ -13,7 +13,7 @@ function App(props) {
     <div>
       <Navbar />
       <Routes>
-        <Route path='*' element={<Navigate to="/games/58781"/>}></Route>
+        <Route path='*' element={<Navigate to="/games/4200"/>}></Route>
         <Route path='contactus' element={<GamePage></GamePage>}></Route>
         <Route path='/games/:gameId' element={<GamePage></GamePage>}>
           <Route path=':gameName' element={<GamePage></GamePage>}></Route>

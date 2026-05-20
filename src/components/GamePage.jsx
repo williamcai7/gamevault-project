@@ -54,6 +54,10 @@ function GamePage() {
   if (!game) {
     return <h2>Game not found</h2>;
   }
+
+  // in cases where we don't have icons for it like Apple Macintosh we filter it out
+  const platforms = game.parent_platforms.map(({ platform }) => platform).filter((platform) => platformIcons[platform.slug]);
+
   return (
     <main className="game-page container-fluid">
 
@@ -98,8 +102,8 @@ function GamePage() {
             </span>
           </div>
 
-          <div className="platforms" role="img" aria-label={`Available on ${game.parent_platforms.map(p => p.platform.name).join(", ")}`}>
-            {game.parent_platforms.map(({ platform }) => {
+          <div className="platforms" role="img" aria-label={`Available on ${platforms.map(p => p.name).join(", ")}`}>
+            {platforms.map((platform) => {
               const icon = platformIcons[platform.slug];
               return (
                 <i
