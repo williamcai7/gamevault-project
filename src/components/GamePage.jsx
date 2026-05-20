@@ -4,6 +4,38 @@ import { useParams } from "react-router";
 // Game data
 import gameData from "../data/rawg_games.json";
 
+// Helper function for propagating number of stars based on rating
+function addStars(rating) {
+  const fullStars = Math.floor(rating);
+  const hasHalfStar = rating - fullStars >= 0.5; // eg. 4.88 = 4.5 stars
+
+  let stars = [];
+  // full stars
+  for (let i = 0; i < fullStars; i++) {
+    stars.push(
+      <i
+        key={`full-${i}`}
+        className="fa-solid fa-star"
+        aria-hidden="true"
+      />
+    );
+  }
+
+  // half star
+  if (hasHalfStar) {
+    stars.push(
+      <i
+        key="half"
+        className="fa-solid fa-star-half-stroke"
+        aria-hidden="true"
+      />
+    );
+  }
+
+  return stars
+}
+
+// Game page component
 function GamePage() {
   const { gameId } = useParams();
 
@@ -52,12 +84,7 @@ function GamePage() {
             role="img"
             aria-label={`Rating ${game.rating} out of 5`}
           >
-            <i className="fa-solid fa-star" aria-hidden="true"></i>
-            <i className="fa-solid fa-star" aria-hidden="true"></i>
-            <i className="fa-solid fa-star" aria-hidden="true"></i>
-            <i className="fa-solid fa-star" aria-hidden="true"></i>
-            <i className="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
-
+            {addStars(game.rating)}
             <span>
               {game.rating} ({game.reviews_count} reviews)
             </span>
