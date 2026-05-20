@@ -5,7 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from './components/Footer';
 import GamePage from './components/GamePage';
 import ContactUsPage from './components/Contactus';
-import HomePage from './pages/HomePage';
+import HomePage from './components/HomePage';
 
 // page Component imports
 
