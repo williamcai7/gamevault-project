@@ -16,11 +16,9 @@ function App(props) {
       <Navbar />
       <Routes>
         <Route path='/' element={<HomePage />}></Route>
-        <Route path='*' element={<Navigate to='/contactus'/>}></Route>
+        <Route path='*' element={<Navigate to='/'/>}></Route>
         <Route path='contactus' element={<ContactUsPage></ContactUsPage>}></Route>
-        <Route path='games/:gameId' element={<GamePage></GamePage>}>
-        <Route path=':gameName' element={<GamePage></GamePage>}></Route>
-        </Route>
+        <Route path='games/:gameId' element={<GamePage></GamePage>}></Route>
         <Route path='profile' element={<GamePage></GamePage>}></Route>
         <Route path='gamediscovery' element={<GamePage></GamePage>}></Route>
       </Routes>
