@@ -9,7 +9,7 @@ function Navbar() {
         to="/"
       >
         <img
-          src="img/logo.png"
+          src="../img/logo.png"
           alt="Website logo of a joystick and a controller"
         />
       </Link>

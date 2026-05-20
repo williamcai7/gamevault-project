@@ -1,0 +1,185 @@
+{
+  "games": [
+    {
+      "id": 1,
+      "name": "Cyberpunk 2077",
+      "genres": ["Action", "RPG"],
+      "image": "https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg",
+      "rating": 4.8,
+      "ratingsCount": 25342,
+      "platforms": ["PC", "PlayStation", "Xbox"],
+      "summary": "An open-world RPG set in Night City where players take on the role of V, a mercenary searching for a unique implant that holds the key to immortality.",
+      "publisher": "CD Projekt",
+      "developer": "CD Projekt Red",
+      "releaseDate": "2020-12-10",
+      "reviews": [
+        { "user": "PlayerOne", "text": "Amazing world and visuals." },
+        { "user": "PlayerTwo", "text": "Great story and atmosphere." }
+      ],
+      "discussions": [
+        {
+            "title": "Best starting build?",
+            "date": "2026-05-15",
+            "replies": 12,
+            "replyList": [
+                { "user": "NightRunner", "text": "Go for a stealth build early on, it’s way easier." },
+                { "user": "Vexed", "text": "Tech weapons are super strong in mid-game." },
+                { "user": "ChromeAddict", "text": "Don’t ignore cyberware upgrades." },
+                { "user": "NeonSamurai", "text": "Body + reflex builds feel the most fun." },
+                { "user": "PixelV", "text": "Quickhacks make stealth OP later on." },
+                { "user": "EdgeLord", "text": "Focus on survivability early, trust me." },
+                { "user": "RipperDoc", "text": "Visit ripperdocs often for upgrades." },
+                { "user": "ByteGhost", "text": "Crafting perks save a lot of money." },
+                { "user": "ChromeKid", "text": "Sandevistan builds are insanely fun." },
+                { "user": "Nova", "text": "Balance stealth and tech for flexibility." },
+                { "user": "ZeroCool", "text": "Don’t waste points evenly — specialize." },
+                { "user": "ArasakaFan", "text": "Intelligence builds dominate late game." }
+            ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Elden Ring",
+      "genres": ["Action", "RPG", "Fantasy"],
+      "image": "https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg",
+      "rating": 4.9,
+      "ratingsCount": 41233,
+      "platforms": ["PC", "PlayStation", "Xbox"],
+      "summary": "An action RPG set in a vast fantasy world where players explore the Lands Between, battle powerful enemies, and seek to restore the Elden Ring.",
+      "publisher": "Bandai Namco",
+      "developer": "FromSoftware",
+      "releaseDate": "2022-02-25",
+      "reviews": [
+        { "user": "PlayerOne", "text": "Best boss fights ever." }
+      ],
+      "discussions": []
+    },
+    {
+      "id": 3,
+      "name": "Minecraft",
+      "genres": ["Sandbox", "Survival"],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Minecraft_Logo-en.svg/1280px-Minecraft_Logo-en.svg.png",
+      "rating": 4.7,
+      "ratingsCount": 80211,
+      "platforms": ["PC", "Xbox", "PlayStation", "Switch", "Mobile"],
+      "summary": "A sandbox game where players explore a procedurally generated world, gather resources, craft items, and build structures while surviving in an open-ended environment.",
+      "publisher": "Mojang",
+      "developer": "Mojang Studios",
+      "releaseDate": "2011-11-18",
+      "reviews": [
+        { "user": "BuilderGuy", "text": "Infinite creativity." }
+      ],
+      "discussions": []
+    },
+    {
+      "id": 4,
+      "name": "Grand Theft Auto V",
+      "genres": ["Action", "Open World"],
+      "image": "https://upload.wikimedia.org/wikipedia/en/a/a5/Grand_Theft_Auto_V.png",
+      "rating": 4.8,
+      "ratingsCount": 99999,
+      "platforms": ["PC", "PlayStation", "Xbox"],
+      "summary": "An open-world action game set in Los Santos, following three criminals whose stories interweave through heists, chaos, and life in a sprawling city.",
+      "publisher": "Rockstar Games",
+      "developer": "Rockstar North",
+      "releaseDate": "2013-09-17",
+      "reviews": [
+        { "user": "PlayerOne", "text": "Still fun after years." }
+      ],
+      "discussions": []
+    },
+    {
+      "id": 5,
+      "name": "Red Dead Redemption 2",
+      "genres": ["Action", "Adventure", "Open World"],
+      "image": "https://upload.wikimedia.org/wikipedia/en/4/44/Red_Dead_Redemption_II.jpg",
+      "rating": 4.9,
+      "ratingsCount": 84512,
+      "platforms": ["PC", "PlayStation", "Xbox"],
+      "summary": "An open-world western epic following Arthur Morgan and the Van der Linde gang as they struggle to survive during the decline of the Wild West.",
+      "publisher": "Rockstar Games",
+      "developer": "Rockstar Studios",
+      "releaseDate": "2018-10-26",
+      "reviews": [
+        { "user": "CowboyFan", "text": "Best story in gaming." }
+      ],
+      "discussions": []
+    },
+    {
+      "id": 6,
+      "name": "The Witcher 3: Wild Hunt",
+      "genres": ["RPG", "Fantasy"],
+      "image": "https://upload.wikimedia.org/wikipedia/en/0/0c/Witcher_3_cover_art.jpg",
+      "rating": 4.9,
+      "ratingsCount": 76521,
+      "platforms": ["PC", "PlayStation", "Xbox", "Switch"],
+      "summary": "A story-driven open-world RPG following Geralt of Rivia as he searches for his adopted daughter while navigating a war-torn fantasy world filled with monsters and moral choices.",
+      "publisher": "CD Projekt",
+      "developer": "CD Projekt Red",
+      "releaseDate": "2015-05-19",
+      "reviews": [],
+      "discussions": []
+    },
+    {
+      "id": 7,
+      "name": "God of War (2018)",
+      "genres": ["Action", "Adventure"],
+      "image": "https://upload.wikimedia.org/wikipedia/en/a/a7/God_of_War_4_cover.jpg",
+      "rating": 4.9,
+      "ratingsCount": 54321,
+      "platforms": ["PlayStation", "PC"],
+      "summary": "An action-adventure game following Kratos and his son Atreus on a journey through Norse mythology as they confront gods, monsters, and their own past.",
+      "publisher": "Sony Interactive Entertainment",
+      "developer": "Santa Monica Studio",
+      "releaseDate": "2018-04-20",
+      "reviews": [],
+      "discussions": []
+    },
+    {
+      "id": 8,
+      "name": "The Legend of Zelda: Breath of the Wild",
+      "genres": ["Action", "Adventure"],
+      "image": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg",
+      "rating": 4.9,
+      "ratingsCount": 91234,
+      "platforms": ["Switch", "Wii U"],
+      "summary": "An open-world adventure where Link awakens from a long sleep to explore a vast ruined kingdom and defeat Calamity Ganon.",
+      "publisher": "Nintendo",
+      "developer": "Nintendo",
+      "releaseDate": "2017-03-03",
+      "reviews": [],
+      "discussions": []
+    },
+    {
+      "id": 9,
+      "name": "Halo Infinite",
+      "genres": ["FPS", "Action"],
+      "image": "https://upload.wikimedia.org/wikipedia/en/1/14/Halo_Infinite.png",
+      "rating": 4.5,
+      "ratingsCount": 32111,
+      "platforms": ["PC", "Xbox"],
+      "summary": "A first-person shooter where Master Chief fights the Banished on the mysterious Zeta Halo, continuing the story of humanity’s survival.",
+      "publisher": "Xbox Game Studios",
+      "developer": "343 Industries",
+      "releaseDate": "2021-12-08",
+      "reviews": [],
+      "discussions": []
+    },
+    {
+      "id": 10,
+      "name": "Skyrim",
+      "genres": ["RPG", "Open World"],
+      "image": "https://upload.wikimedia.org/wikipedia/en/1/15/The_Elder_Scrolls_V_Skyrim_cover.png",
+      "rating": 4.8,
+      "ratingsCount": 120000,
+      "platforms": ["PC", "PlayStation", "Xbox", "Switch"],
+      "summary": "An open-world RPG where the Dragonborn explores the province of Skyrim, mastering abilities and battling dragons to fulfill an ancient prophecy.",
+      "publisher": "Bethesda",
+      "developer": "Bethesda Game Studios",
+      "releaseDate": "2011-11-11",
+      "reviews": [],
+      "discussions": []
+    }
+  ]
+}
