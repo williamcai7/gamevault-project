@@ -19,7 +19,7 @@ function Navbar() {
           <Link to="/">Game Vault</Link>
         </header>
 
-        <Link to="/discover">Discover</Link>
+        <Link to="/gamediscovery">Discover</Link>
         <Link to="/contact">Contact Us</Link>
       </div>
 
