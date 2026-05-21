@@ -7,6 +7,7 @@ import GamePage from './components/GamePage';
 import ContactUsPage from './components/Contactus';
 import HomePage from './components/HomePage';
 import GameDiscovery from './components/GameDiscovery';
+import ProfilePage from './components/Profile';
 
 // page Component imports
 
@@ -20,7 +21,7 @@ function App(props) {
         <Route path='*' element={<Navigate to='/'/>}></Route>
         <Route path='contactus' element={<ContactUsPage></ContactUsPage>}></Route>
         <Route path='games/:gameId' element={<GamePage></GamePage>}></Route>
-        <Route path='profile' element={<GamePage></GamePage>}></Route>
+        <Route path='profile' element={<ProfilePage></ProfilePage>}></Route>
         <Route path='gamediscovery' element={<GameDiscovery></GameDiscovery>}></Route>
       </Routes>
 
