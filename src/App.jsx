@@ -4,7 +4,7 @@ import { Routes, Route, Navigate } from "react-router";
 import Navbar from "./components/Navbar";
 import Footer from './components/Footer';
 import GamePage from './components/GamePage';
-import ContactUsPage from './components/Contactus';
+import ContactUsPage from './components/ContactUs';
 import HomePage from './components/HomePage';
 import GameDiscovery from './components/GameDiscovery';
 import ProfilePage from './components/Profile';

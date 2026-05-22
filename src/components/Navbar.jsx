@@ -20,7 +20,7 @@ function Navbar() {
         </header>
 
         <Link to="/gamediscovery">Discover</Link>
-        <Link to="/contact">Contact Us</Link>
+        <Link to="/contactus">Contact Us</Link>
       </div>
 
       <div className="nav-spacer"></div>
