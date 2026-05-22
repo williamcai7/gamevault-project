@@ -66,7 +66,8 @@ function GamePage() {
 
         <div className="trailer-box">
           {/* <span>Trailer play button or embeded goes here</span> */}
-          {/* Temperoaray use a random game image instead of game trailer */}
+          {/* Temperoaray use a random game image instead of game trailer it will still contain the pink 
+          background to show where the trailer size and location */}
 
           {game.short_screenshots?.[1] && (
             <img
