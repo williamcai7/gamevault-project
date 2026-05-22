@@ -9,7 +9,7 @@ const GAMES_DATA = [
     rating: 4.5,
     reviewCount: 1234,
     price: '$69.99',
-    img: '/img/game-cover.jpg',
+    img: 'https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg',
   },
   {
     id: 2,
@@ -18,7 +18,7 @@ const GAMES_DATA = [
     rating: 4.8,
     reviewCount: 876,
     price: '$59.99',
-    img: '/img/apps.30323.14537704372270848.6ecb6038-5426-409a-8660-158d1eb64fb0.jpg',
+    img: 'https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg',
   },
   {
     id: 3,
@@ -27,7 +27,7 @@ const GAMES_DATA = [
     rating: 4.9,
     reviewCount: 502,
     price: '$59.99',
-    img: '/img/capsule_616x353.jpg',
+    img: 'https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg',
   },
   {
     id: 4,
@@ -36,7 +36,7 @@ const GAMES_DATA = [
     rating: 4.7,
     reviewCount: 2100,
     price: '$15.99',
-    img: '/img/hollow-knight.jpeg',
+    img: 'https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg',
   },
   {
     id: 5,
@@ -45,7 +45,7 @@ const GAMES_DATA = [
     rating: 4.6,
     reviewCount: 340,
     price: '$69.99',
-    img: '/img/final-fantasy-vii-remake-intergrade-pc-game-steam-cover.jpg',
+    img: 'https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png',
   },
 ];
 
