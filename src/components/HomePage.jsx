@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 
-//this is just hardcoded data, will replace with RAWG API data later
+//this is just hardcoded data, will replace with API data later
 const GAMES_DATA = [
   {
     id: 1,
@@ -68,6 +68,18 @@ const HERO_FEATURES = [
 ];
 
 function HomePage() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredGames = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    if (!q) return GAMES_DATA;
+    return GAMES_DATA.filter(
+      (game) =>
+        game.title.toLowerCase().includes(q) ||
+        game.genre.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
+  
   return (
     <main>
 
@@ -84,7 +96,7 @@ function HomePage() {
           {HERO_FEATURES.map((feature) => (
             <div className="hero-feature" key={feature.title}>
               <i className={feature.icon}></i>
-              <h2>{feature.title}</h2>
+              <h3>{feature.title}</h3>
               <p>{feature.description}</p>
             </div>
           ))}
@@ -93,7 +105,7 @@ function HomePage() {
 
       {/* search bar */}
       <div className="home-search-strip">
-        <input type="text" placeholder="Search games..." />
+        <input type="text" placeholder="Search games..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
         <button className="search-btn">
           <i className="fa-solid fa-magnifying-glass"></i>
         </button>
@@ -104,26 +116,39 @@ function HomePage() {
 
       {/* game grid */}
       <section className="games-section">
-        <h2>Popular Games</h2>
-
-        <div className="games-grid">
-          {GAMES_DATA.map((game) => (
-            <a className="game-tile" href={`/games/${game.id}`} key={game.id}>
-              <div className="game-tile-img">
-                <img src={game.img} alt={game.title} />
-              </div>
-              <div className="game-tile-body">
-                <div className="game-tile-title">{game.title}</div>
-                <div className="game-tile-genre">{game.genre}</div>
-                <div className="game-tile-rating">
-                  <i className="fa-solid fa-star"></i> {game.rating} ({game.reviewCount})
+        <h2>Popular Games 
+             {searchQuery && (
+              <span className="results-count">
+                {' '}— {filteredGames.length} result{filteredGames.length !== 1 ? 's' : ''}
+              </span>
+            )}
+        </h2>
+        {filteredGames.length > 0 ? (
+          <div className="games-grid">
+            {filteredGames.map((game) => (
+              <a className="game-tile" href={`/games/${game.id}`} key={game.id}>
+                <div className="game-tile-img">
+                  <img src={game.img} alt={game.title} />
                 </div>
-              </div>
-              <div className="game-tile-price">{game.price}</div>
-            </a>
-          ))}
-        </div>
-      </section>
+                <div className="game-tile-body">
+                  <div className="game-tile-title">{game.title}</div>
+                  <div className="game-tile-genre">{game.genre}</div>
+                  <div className="game-tile-rating">
+                    <i className="fa-solid fa-star"></i> {game.rating} ({game.reviewCount})
+                  </div>
+                </div>
+                <div className="game-tile-price">{game.price}</div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div className="no-results">
+            <i className="fa-solid fa-circle-xmark"></i>
+            <p>No games found for "<strong>{searchQuery}</strong>".</p>
+            <button onClick={() => setSearchQuery('')}>Clear search</button>
+          </div>
+          )}
+        </section>
 
     </main>
   );

@@ -330,6 +330,12 @@ nav a {
   display: flex;
   flex-direction: column;
   background: white;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.game-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
 
 .game-tile-img img {
@@ -369,6 +375,34 @@ nav a {
   font-weight: 600;
   padding: 0 0.75rem 0.75rem;
 }
+
+
+.results-count {
+  font-size: 0.9rem;
+  font-weight: normal;
+  color: #888;
+}
+
+.no-results {
+  text-align: center;
+  padding: 3rem;
+  color: #888;
+}
+
+.no-results i {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.no-results button {
+  margin-top: 0.5rem;
+  background: none;
+  border: 1px solid #ccc;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
 /* Homepage Styling End */
 
 /* Profile Page Styling Start */
