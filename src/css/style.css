@@ -261,6 +261,12 @@ nav a {
   margin: 0;
 }
 
+.hero-feature i {
+  font-size: 1.6rem;
+  margin: 0 auto 0.5rem;  /* changed from just margin-bottom */
+  display: block;
+}
+
 /* Search bar */
 .home-search-strip {
   background: white;
