@@ -9,7 +9,7 @@ import HomePage from './components/HomePage';
 import GameDiscovery from './components/GameDiscovery';
 import ProfilePage from './components/Profile';
 
-// page Component imports
+import gameData from "./data/10games.json";
 
 function App(props) {
   // '*' path is our index/home page
@@ -20,7 +20,7 @@ function App(props) {
         <Route path='/' element={<HomePage />}></Route>
         <Route path='*' element={<Navigate to='/'/>}></Route>
         <Route path='contactus' element={<ContactUsPage></ContactUsPage>}></Route>
-        <Route path='games/:gameId' element={<GamePage></GamePage>}></Route>
+        <Route path='games/:gameId' element={<GamePage games={gameData.games}/>}></Route>
         <Route path='profile' element={<ProfilePage></ProfilePage>}></Route>
         <Route path='gamediscovery' element={<GameDiscovery></GameDiscovery>}></Route>
       </Routes>

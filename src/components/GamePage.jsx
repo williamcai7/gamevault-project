@@ -1,9 +1,6 @@
 import React from 'react';
 import { useParams } from "react-router";
 
-// Game data
-import gameData from "../data/10games.json";
-
 const platformIcons = {
   pc: "fa-windows",
   xbox: "fa-xbox",
@@ -44,10 +41,10 @@ function addStars(rating) {
 }
 
 // Game page component
-function GamePage() {
+function GamePage({ games }) {
   const { gameId } = useParams();
 
-  const game = gameData.games.find(
+  const game = games.find(
     (g) => g.id === Number(gameId)
   );
 
