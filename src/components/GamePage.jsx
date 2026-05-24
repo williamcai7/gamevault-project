@@ -6,7 +6,7 @@ const platformIcons = {
   xbox: "fa-xbox",
   playstation: "fa-playstation",
   steam: "fa-steam",
-  nintendo: "fa-gamepad",
+  nintendo: "fa-solid fa-gamepad",
 };
 
 // Helper function for propagating number of stars based on rating
@@ -103,13 +103,25 @@ function GamePage({ games }) {
           <div className="platforms" role="img" aria-label={`Available on ${platforms.map(p => p.name).join(", ")}`}>
             {platforms.map((platform) => {
               const icon = platformIcons[platform.slug];
-              return (
-                <i
-                  key={platform.id}
-                  className={`fa-brands ${icon}`}
-                  aria-hidden="true"
-                />
-              );
+
+              if (platform.slug === 'nintendo') {
+                return (
+                  <i
+                    key={platform.id}
+                    className={`${icon}`}
+                    aria-hidden="true"
+                  />
+                );
+              } else {
+                return (
+                  <i
+                    key={platform.id}
+                    className={`fa-brands ${icon}`}
+                    aria-hidden="true"
+                  />
+                );
+              }
+
             })}
           </div>
 
