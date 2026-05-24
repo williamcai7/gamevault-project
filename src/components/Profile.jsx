@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 
 function ProfilePage(props) {
+
+  const [commentText, setCommentText] = useState('')
+
   const [comments, setComments] = useState([
     {
       author: "Kojima",
@@ -8,6 +11,22 @@ function ProfilePage(props) {
       text: "Hi Sponge Bob",
     },
   ]);
+
+  function handleInput(event) {
+    setCommentText(event.target.value);
+  }
+
+  function handlePostComment() {
+    const newComment = {
+      author: 'You',
+      timestamp: new Date().toLocaleString(),
+      text: commentText
+    }
+
+    setComments([...comments, newComment]);
+
+    setCommentText('')
+  }
 
   const commentElements = comments.map((comment) => {
     return (
@@ -61,8 +80,10 @@ function ProfilePage(props) {
           <h2>Comments</h2>
 
           <div className="add-comment">
-            <input placeholder="Add a comment" />
-            <button className="post-btn">Post comment</button>
+            <input placeholder="Add a comment" 
+            value={commentText}
+            onChange ={handleInput}/>
+            <button className="post-btn" onClick={handlePostComment}>Post comment</button>
           </div>
         </div>
 
