@@ -1,28 +1,8 @@
 import React, { useState } from "react";
 
-// hardcoded for now
-const PLAYED_GAMES = [
-  {
-    id: 2,
-    title: "Elden Ring",
-    genre: "RPG · Souls-Like",
-    rating: 4.8,
-    reviewCount: 876,
-    price: "$59.99",
-    img: "https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg",
-  },
-  {
-    id: 4,
-    title: "Hollow Knight",
-    genre: "Metroidvania · Difficult",
-    rating: 4.7,
-    reviewCount: 2100,
-    price: "$15.99",
-    img: "https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg",
-  },
-];
 
 function ProfilePage(props) {
+  const PLAYED_GAMES = props.games.slice(0,2)
   const [commentText, setCommentText] = useState("");
 
   const [comments, setComments] = useState([
@@ -103,17 +83,17 @@ function ProfilePage(props) {
           {PLAYED_GAMES.map((game) => (
             <a className="game-tile" href={`/games/${game.id}`} key={game.id}>
               <div className="game-tile-img">
-                <img src={game.img} alt={game.title} />
+                <img src={game.background_image} alt={game.name} />
               </div>
 
               <div className="game-tile-body">
-                <div className="game-tile-title">{game.title}</div>
+                <div className="game-tile-title">{game.name}</div>
 
-                <div className="game-tile-genre">{game.genre}</div>
+                <div className="game-tile-genre">{game.genres.map((g) => g.name).join(" · ")}</div>
 
                 <div className="game-tile-rating">
                   <i className="fa-solid fa-star"></i> {game.rating} (
-                  {game.reviewCount})
+                  {game.reviews_count})
                 </div>
               </div>
 
