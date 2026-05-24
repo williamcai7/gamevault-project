@@ -463,6 +463,42 @@ nav a {
   text-decoration: none;
 }
 
+/* Comment Thread */
+.comment-thread {
+  padding-top: 1.5rem;
+}
+
+.comment-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.add-comment {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.add-comment input {
+  width: 80%;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.post-btn {
+  padding: 10px 12px;
+  background: blue;
+  color: white;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+
+
+
+
 /* Discovery page */
 
 .discovery-page {
