@@ -1,4 +1,26 @@
+import React, { useState } from "react";
+
 function ProfilePage(props) {
+  const [comments, setComments] = useState([
+    {
+      author: "Kojima",
+      timestamp: "May 20, 2026",
+      text: "Hi Sponge Bob",
+    },
+  ]);
+
+  const commentElements = comments.map((comment) => {
+    return (
+      <div className="comment" key={comment.timestamp}>
+        <div className="comment-info">
+          <span className="author">{comment.author}</span>
+          <span className="timestamp">{comment.timestamp}</span>
+        </div>
+        <div className="comment-text">{comment.text}</div>
+      </div>
+    );
+  });
+
   return (
     <main className="profile-page container">
       <header className="profile-header">
@@ -6,7 +28,7 @@ function ProfilePage(props) {
         <p className="text-muted">Joined April 2026</p>
       </header>
       <div className="row">
-        <div class="col">
+        <div className="col">
           <p className="header-number">8</p>
           <p>Games</p>
         </div>
@@ -44,15 +66,7 @@ function ProfilePage(props) {
           </div>
         </div>
 
-        <div className="comment-list">
-          <div className="comment">
-            <div className="comment-info">
-              <span className="author">Kojima</span>
-              <span className="timestamp">May 20, 2026</span>
-            </div>
-            <div className="comment-text">Hi Sponge Bob</div>
-          </div>
-        </div>
+        <div className="comment-list">{commentElements}</div>
       </section>
     </main>
   );

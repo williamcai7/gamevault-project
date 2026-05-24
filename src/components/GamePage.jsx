@@ -1,15 +1,12 @@
 import React from 'react';
 import { useParams } from "react-router";
 
-// Game data
-import gameData from "../data/10games.json";
-
 const platformIcons = {
   pc: "fa-windows",
   xbox: "fa-xbox",
   playstation: "fa-playstation",
   steam: "fa-steam",
-  nintendo: "fa-gamepad",
+  nintendo: "fa-solid fa-gamepad",
 };
 
 // Helper function for propagating number of stars based on rating
@@ -44,10 +41,10 @@ function addStars(rating) {
 }
 
 // Game page component
-function GamePage() {
+function GamePage({ games }) {
   const { gameId } = useParams();
 
-  const game = gameData.games.find(
+  const game = games.find(
     (g) => g.id === Number(gameId)
   );
 
@@ -106,13 +103,25 @@ function GamePage() {
           <div className="platforms" role="img" aria-label={`Available on ${platforms.map(p => p.name).join(", ")}`}>
             {platforms.map((platform) => {
               const icon = platformIcons[platform.slug];
-              return (
-                <i
-                  key={platform.id}
-                  className={`fa-brands ${icon}`}
-                  aria-hidden="true"
-                />
-              );
+
+              if (platform.slug === 'nintendo') {
+                return (
+                  <i
+                    key={platform.id}
+                    className={`${icon}`}
+                    aria-hidden="true"
+                  />
+                );
+              } else {
+                return (
+                  <i
+                    key={platform.id}
+                    className={`fa-brands ${icon}`}
+                    aria-hidden="true"
+                  />
+                );
+              }
+
             })}
           </div>
 
