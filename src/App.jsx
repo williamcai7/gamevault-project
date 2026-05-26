@@ -21,7 +21,7 @@ function App(props) {
         <Route path='*' element={<Navigate to='/'/>}></Route>
         <Route path='contactus' element={<ContactUsPage></ContactUsPage>}></Route>
         <Route path='games/:gameId' element={<GamePage games={gameData.games}/>}></Route>
-        <Route path='profile' element={<ProfilePage></ProfilePage>}></Route>
+        <Route path='profile' element={<ProfilePage games={gameData.games}></ProfilePage>}></Route>
         <Route path='gamediscovery' element={<GameDiscovery></GameDiscovery>}></Route>
       </Routes>
 

@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 
+
 function ProfilePage(props) {
+  const PLAYED_GAMES = props.games.slice(0,2)
+  const [commentText, setCommentText] = useState("");
+
   const [comments, setComments] = useState([
     {
       author: "Kojima",
@@ -8,6 +12,25 @@ function ProfilePage(props) {
       text: "Hi Sponge Bob",
     },
   ]);
+
+  function handleInput(event) {
+    setCommentText(event.target.value);
+  }
+
+  function handlePostComment() {
+    if (commentText.trim() === "") {
+      return;
+    }
+    const newComment = {
+      author: "You",
+      timestamp: new Date().toLocaleString(),
+      text: commentText,
+    };
+
+    setComments([newComment, ...comments]);
+
+    setCommentText("");
+  }
 
   const commentElements = comments.map((comment) => {
     return (
@@ -51,8 +74,33 @@ function ProfilePage(props) {
         </div>
       </div>
       <section className="games-played">
-        <h2 className="">Games You've Played</h2>
+        <div className="games-played-header">
+          <h2 className="">Games You've Played</h2>
+          <button className="btn btn-primary add-game-btn">Add Game</button>
+        </div>
 
+        <div className="games-grid">
+          {PLAYED_GAMES.map((game) => (
+            <a className="game-tile" href={`/games/${game.id}`} key={game.id}>
+              <div className="game-tile-img">
+                <img src={game.background_image} alt={game.name} />
+              </div>
+
+              <div className="game-tile-body">
+                <div className="game-tile-title">{game.name}</div>
+
+                <div className="game-tile-genre">{game.genres.map((g) => g.name).join(" · ")}</div>
+
+                <div className="game-tile-rating">
+                  <i className="fa-solid fa-star"></i> {game.rating} (
+                  {game.reviews_count})
+                </div>
+              </div>
+
+              <div className="game-tile-price">{game.price}</div>
+            </a>
+          ))}
+        </div>
         <div className="game-cards"></div>
       </section>
 
@@ -61,8 +109,14 @@ function ProfilePage(props) {
           <h2>Comments</h2>
 
           <div className="add-comment">
-            <input placeholder="Add a comment" />
-            <button className="post-btn">Post comment</button>
+            <input
+              placeholder="Add a comment"
+              value={commentText}
+              onChange={handleInput}
+            />
+            <button className="post-btn" onClick={handlePostComment}>
+              Post comment
+            </button>
           </div>
         </div>
 
