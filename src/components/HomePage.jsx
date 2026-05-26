@@ -67,6 +67,26 @@ const HERO_FEATURES = [
   },
 ];
 
+function GameTile({ game }) {
+  return (
+    <a className="game-tile" href={`/games/${game.id}`}>
+      <div className="game-tile-img">
+        <img src={game.img} alt={game.title} />
+      </div>
+
+      <div className="game-tile-body">
+        <div className="game-tile-title">{game.title}</div>
+        <div className="game-tile-genre">{game.genre}</div>
+        <div className="game-tile-rating">
+          <i className="fa-solid fa-star"></i> {game.rating} ({game.reviewCount})
+        </div>
+      </div>
+
+      <div className="game-tile-price">{game.price}</div>
+    </a>
+  );
+}
+
 function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -80,6 +100,10 @@ function HomePage() {
     );
   }, [searchQuery]);
   
+  const gameElements = filteredGames.map((game) => {
+    return <GameTile key={game.id} game={game} />;
+  });
+
   return (
     <main>
 
@@ -125,21 +149,7 @@ function HomePage() {
         </h2>
         {filteredGames.length > 0 ? (
           <div className="games-grid">
-            {filteredGames.map((game) => (
-              <a className="game-tile" href={`/games/${game.id}`} key={game.id}>
-                <div className="game-tile-img">
-                  <img src={game.img} alt={game.title} />
-                </div>
-                <div className="game-tile-body">
-                  <div className="game-tile-title">{game.title}</div>
-                  <div className="game-tile-genre">{game.genre}</div>
-                  <div className="game-tile-rating">
-                    <i className="fa-solid fa-star"></i> {game.rating} ({game.reviewCount})
-                  </div>
-                </div>
-                <div className="game-tile-price">{game.price}</div>
-              </a>
-            ))}
+            {gameElements}
           </div>
         ) : (
           <div className="no-results">
