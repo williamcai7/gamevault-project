@@ -20,14 +20,15 @@ const QuestionsBank = {
 
 // Shows the above questionsbank questions
 function Question(props) {
+  const buttons = props.options.map((option) => (
+          <button key={option} type="button" className="btn btn-outline-primary"
+          onClick={() => props.onAnswer(option)}>{option}</button>
+        ))
   return (
     <div className="mb-3">
       <label htmlFor="questions-label" className="form-label">{props.label}</label>
       <div className="d-flex flex-wrap gap-2">
-        {props.options.map((option) => (
-          <button key={option} type="button" className="btn btn-outline-primary"
-          onClick={() => props.onAnswer(option)}>{option}</button>
-        ))}
+        {buttons}
       </div>
     </div>
   )
