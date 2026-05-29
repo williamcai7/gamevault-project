@@ -55,6 +55,77 @@ function GamePage({ games }) {
   // in cases where we don't have icons for it like Apple Macintosh we filter it out
   const platforms = game.parent_platforms.map(({ platform }) => platform).filter((platform) => platformIcons[platform.slug]);
 
+  // genres
+  const genreName = game.genres?.map((genre) => genre.name).join(" • ");
+
+  const genreList = game.genres?.map((genre)=>genre.name).join(", ")
+
+  // aria label on platform icons
+  const platformNames = platforms.map((platform) => platform.name).join(", ");
+  
+  // Plaftform icons
+  const platformIconsList = platforms.map((platform) => {
+    const icon = platformIcons[platform.slug];
+
+    if (platform.slug === "nintendo") {
+      return (
+        <i
+          key={platform.id}
+          className={icon}
+          aria-hidden="true"
+        />
+      );
+    }
+
+    return (
+      <i
+        key={platform.id}
+        className={`fa-brands ${icon}`}
+        aria-hidden="true"
+      />
+    );
+  });
+
+  // reviews 
+  const reviewList = game.reviews.map((review) => (
+    <div
+      key={review.user}
+      className="review"
+    >
+      <p>
+        <strong>{review.user}</strong>
+      </p>
+
+      <p>{review.text}</p>
+    </div>
+  ));
+
+  // discussion board
+  const discussionList = game.discussions.map((post) => (
+    <div
+      key={post.title}
+      className="card mb-3"
+    >
+      <div className="card-body">
+
+        <div className="d-flex justify-content-between">
+
+          <strong>{post.title}</strong>
+
+          <small className="text-muted">
+            {post.date}
+          </small>
+
+        </div>
+
+        <small className="text-muted">
+          {post.replies} replies
+        </small>
+
+      </div>
+    </div>
+  ));
+
   return (
     <main className="game-page container-fluid">
 
@@ -86,7 +157,7 @@ function GamePage({ games }) {
           <h1>{game.name}</h1>
 
           <p className="genres">
-            {game.genres?.map((genre) => genre.name).join(" • ")} {/*eg: Action. Adventure. Fighting. */}
+            {genreName} {/*eg: Action. Adventure. Fighting. */}
           </p>
 
           <div
@@ -100,29 +171,8 @@ function GamePage({ games }) {
             </span>
           </div>
 
-          <div className="platforms" role="img" aria-label={`Available on ${platforms.map(p => p.name).join(", ")}`}>
-            {platforms.map((platform) => {
-              const icon = platformIcons[platform.slug];
-
-              if (platform.slug === 'nintendo') {
-                return (
-                  <i
-                    key={platform.id}
-                    className={`${icon}`}
-                    aria-hidden="true"
-                  />
-                );
-              } else {
-                return (
-                  <i
-                    key={platform.id}
-                    className={`fa-brands ${icon}`}
-                    aria-hidden="true"
-                  />
-                );
-              }
-
-            })}
+          <div className="platforms" role="img" aria-label={`Available on ${platformNames}`}>
+            {platformIconsList}
           </div>
 
           <div className="d-grid gap-2">
@@ -160,9 +210,7 @@ function GamePage({ games }) {
 
           <div className="col-12 col-md-6">
             <strong>Genre:</strong>{" "}
-            {game.genres
-              ?.map((genre)=>genre.name)
-              .join(", ")}
+            {genreList}
           </div>
 
           <div className="col-12 col-md-6">
@@ -193,22 +241,7 @@ function GamePage({ games }) {
 
         <div className="review-container">
 
-          {game.reviews.map((review) => (
-            <div
-              key={review.user}
-              className="review"
-            >
-              <p>
-                <strong>
-                  {review.user}
-                </strong>
-              </p>
-
-              <p>
-                {review.text}
-              </p>
-            </div>
-          ))}
+          {reviewList}
 
         </div>
 
@@ -225,32 +258,7 @@ function GamePage({ games }) {
           Start a Discussion
         </button>
 
-        {game.discussions.map((post) => (
-          <div
-            key={post.title}
-            className="card mb-3"
-          >
-            <div className="card-body">
-
-              <div className="d-flex justify-content-between">
-
-                <strong>
-                  {post.title}
-                </strong>
-
-                <small className="text-muted">
-                  {post.date}
-                </small>
-
-              </div>
-
-              <small className="text-muted">
-                {post.replies} replies
-              </small>
-
-            </div>
-          </div>
-        ))}
+        {discussionList}
 
       </section>
 
