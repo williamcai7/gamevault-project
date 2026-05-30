@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from "react-router";
+import HamburgerMenu from './HamburgerMenu.jsx';
 
 function Navbar() {
   return (
@@ -13,12 +14,10 @@ function Navbar() {
           alt="Website logo of a joystick and a controller"
         />
       </Link>
-
+      <header>
+        <Link to="/">Game Vault</Link>
+      </header>
       <div id="nav-links">
-        <header>
-          <Link to="/">Game Vault</Link>
-        </header>
-
         <Link to="/gamediscovery">Discover</Link>
         <Link to="/contactus">Contact Us</Link>
       </div>
@@ -27,10 +26,7 @@ function Navbar() {
 
       <div className="nav-right">
         <div id="hamburger-menu">
-          <button type="button">
-            <i className="fa fa-bars" aria-hidden="true"></i>
-            <span className="visually-hidden">Menu</span>
-          </button>
+            <HamburgerMenu/>
         </div>
 
         <div id="profile">
