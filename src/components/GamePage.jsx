@@ -112,9 +112,9 @@ function GamePage({ games }) {
   });
 
   // reviews 
-  const reviewList = game.reviews.map((review) => (
+  const reviewList = game.reviews.map((review, index) => (
     <div
-      key={review.user}
+      key={`${review.user}-${index}`} // incase a user makes multiple reviews
       className="review"
     >
       <p>
@@ -261,9 +261,12 @@ function GamePage({ games }) {
 
       {/* Reviews */}
       <section className="reviews">
-
+        <div className="d-flex justify-content-between">
         <h2>Recent Reviews</h2>
 
+        <button className="btn btn-primary" onClick={() => setShowReviewModal(true)}>Add review</button>
+        </div>
+        
         <div className="review-container">
 
           {reviewList}
