@@ -40,25 +40,6 @@ function addStars(rating) {
   return stars
 }
 
-// review submission
-function handleReviewSubmit(e) {
-  e.preventDefault();
-
-  if (!newReview.user.trim() || !newReview.text.trim()) {
-    return;
-  }
-
-  const review = {
-    user: newReview.user,
-    text: newReview.text,
-  };
-
-  setReviews([review, ...reviews]);
-  setNewReview({ user: "", text: ""});
-
-  setShowReviewModal(false);
-}
-
 // Game page component
 function GamePage({ games }) {
   const { gameId } = useParams();
@@ -75,7 +56,24 @@ function GamePage({ games }) {
 
   const [newReview, setNewReview] = useState({ user: "", text: ""})
 
-  const [showReviewModal, setShowReviewModal] = useState(false);
+  // review submission
+  function handleReviewSubmit(e) {
+    e.preventDefault();
+
+    if (!newReview.user.trim() || !newReview.text.trim()) {
+      return;
+    }
+
+    const review = {
+      user: newReview.user,
+      text: newReview.text,
+    };
+
+    setReviews([review, ...reviews]);
+    setNewReview({ user: "", text: ""});
+
+    setShowReviewModal(false);
+  }
 
   // in cases where we don't have icons for it like Apple Macintosh we filter it out
   const platforms = game.parent_platforms.map(({ platform }) => platform).filter((platform) => platformIcons[platform.slug]);
@@ -112,7 +110,7 @@ function GamePage({ games }) {
   });
 
   // reviews 
-  const reviewList = game.reviews.map((review, index) => (
+  const reviewList = reviews.map((review, index) => (
     <div
       key={`${review.user}-${index}`} // incase a user makes multiple reviews
       className="review"
@@ -261,17 +259,50 @@ function GamePage({ games }) {
 
       {/* Reviews */}
       <section className="reviews">
-        <div className="d-flex justify-content-between">
         <h2>Recent Reviews</h2>
 
-        <button className="btn btn-primary" onClick={() => setShowReviewModal(true)}>Add review</button>
-        </div>
-        
         <div className="review-container">
 
           {reviewList}
 
         </div>
+
+        <form onSubmit={handleReviewSubmit} className="mt-4" >
+          <h3>Write a Review</h3>
+
+          <input
+            type="text"
+            className="form-control mb-3"
+            placeholder="Your username"
+            value={newReview.user}
+            onChange={(e) =>
+              setNewReview({
+                ...newReview,
+                user: e.target.value,
+              })
+            }
+          />
+
+          <textarea
+            className="form-control mb-3"
+            rows="4"
+            placeholder="Write your review..."
+            value={newReview.text}
+            onChange={(e) =>
+              setNewReview({
+                ...newReview,
+                text: e.target.value,
+              })
+            }
+          />
+
+          <button
+            type="submit"
+            className="btn btn-primary"
+          >
+            Submit Review
+          </button>
+        </form>
 
       </section>
 
