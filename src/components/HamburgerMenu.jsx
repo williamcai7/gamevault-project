@@ -6,6 +6,7 @@ function HamburgerMenu() {
     <Dropdown>
       <Dropdown.Toggle variant="light" id="hamburger-dropdown">
         <i className="fa fa-bars" aria-hidden="true"></i>
+        <span class="visually-hidden">Menu</span>
       </Dropdown.Toggle>
 
       <Dropdown.Menu>
