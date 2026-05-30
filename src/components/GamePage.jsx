@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams } from "react-router";
 
 const platformIcons = {
@@ -40,6 +40,25 @@ function addStars(rating) {
   return stars
 }
 
+// review submission
+function handleReviewSubmit(e) {
+  e.preventDefault();
+
+  if (!newReview.user.trim() || !newReview.text.trim()) {
+    return;
+  }
+
+  const review = {
+    user: newReview.user,
+    text: newReview.text,
+  };
+
+  setReviews([review, ...reviews]);
+  setNewReview({ user: "", text: ""});
+
+  setShowReviewModal(false);
+}
+
 // Game page component
 function GamePage({ games }) {
   const { gameId } = useParams();
@@ -51,6 +70,12 @@ function GamePage({ games }) {
   if (!game) {
     return <h2>Game not found</h2>;
   }
+
+  const [reviews, setReviews] = useState(game.reviews || []);
+
+  const [newReview, setNewReview] = useState({ user: "", text: ""})
+
+  const [showReviewModal, setShowReviewModal] = useState(false);
 
   // in cases where we don't have icons for it like Apple Macintosh we filter it out
   const platforms = game.parent_platforms.map(({ platform }) => platform).filter((platform) => platformIcons[platform.slug]);
