@@ -68,6 +68,21 @@ nav a {
   font-size: 2.2rem;
 }
 
+#mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: white;
+}
+
+#mobile-nav li {
+  padding: 1rem;
+  border-top: 1px solid #eee;
+}
 /* Navbar Styling end */
 
 /* Game Page Sytling Start */

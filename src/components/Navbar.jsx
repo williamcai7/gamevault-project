@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from "react-router";
 
 function Navbar() {
+
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3">
       <Link
@@ -27,7 +30,11 @@ function Navbar() {
 
       <div className="nav-right">
         <div id="hamburger-menu">
-          <button type="button">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="mobile-nav"
+            >
             <i className="fa fa-bars" aria-hidden="true"></i>
             <span className="visually-hidden">Menu</span>
           </button>
@@ -40,6 +47,28 @@ function Navbar() {
           </Link>
         </div>
       </div>
+
+        {menuOpen && (
+          <ul id="mobile-nav">
+            <li>
+              <Link to="/" onClick={() => setMenuOpen(false)}>
+                Game Vault
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/gamediscovery" onClick={() => setMenuOpen(false)}>
+                Discover
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/contactus" onClick={() => setMenuOpen(false)}>
+                Contact Us
+              </Link>
+            </li>
+          </ul>
+        )}
     </nav>
   );
 }
