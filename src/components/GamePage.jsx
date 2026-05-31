@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from "react-router";
-import { getDatabase, ref, set as firebaseSet } from 'firebase/database';
+import { getDatabase, ref, set as firebaseSet, onValue } from 'firebase/database';
 
 const platformIcons = {
   pc: "fa-windows",
@@ -45,17 +45,36 @@ function addStars(rating) {
 function GamePage({ games }) {
   const { gameId } = useParams();
 
-  const game = games.find(
-    (g) => g.id === Number(gameId)
-  );
-
-  if (!game) {
-    return <h2>Game not found</h2>;
-  }
-
-  const [reviews, setReviews] = useState(game.reviews || []);
-
+  const [game, setGame] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [reviews, setReviews] = useState([]);
   const [newReview, setNewReview] = useState({ user: "", text: ""})
+
+  useEffect(() => {
+    const db = getDatabase();
+
+    const gameRef = ref(db, `games/${gameId}`);
+
+    const unregisterFunction = onValue(gameRef, (snapshot) => {
+      const gameData = snapshot.val();
+
+      console.log("Firebase data:", gameData);
+
+      setGame(gameData);
+
+      if (gameData) {
+        setReviews(gameData.reviews || []);
+      }
+
+      setLoading(false);
+    });
+
+    return () => unregisterFunction();
+  }, [gameId]);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
 
   // review submission
   function handleReviewSubmit(e) {
