@@ -2,9 +2,6 @@ import React, { useState } from 'react';
 import { useParams } from "react-router";
 import { getDatabase, ref, set as firebaseSet } from 'firebase/database';
 
-// Firebase database
-const db = getDatabase();
-
 const platformIcons = {
   pc: "fa-windows",
   xbox: "fa-xbox",
