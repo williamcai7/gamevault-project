@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from "react-router";
+import ReactPlayer from 'react-player';
 import { getDatabase, ref, set as firebaseSet, onValue } from 'firebase/database';
 
 const platformIcons = {
@@ -176,17 +177,12 @@ function GamePage({ games }) {
       <section className="hero row g-4">
 
         <div className="trailer-box">
-          {/* <span>Trailer play button or embeded goes here</span> */}
-          {/* Temperoaray use a random game image instead of game trailer it will still contain the pink 
-          background to show where the trailer size and location */}
-
-          {game.short_screenshots?.[1] && (
-            <img
-              src={game.short_screenshots[1].image}
-              alt={`${game.name} screenshot`}
-              className="img-fluid"
-            />
-          )}
+          <ReactPlayer
+            src={game.trailer}
+            controls={true}
+            width="100%"
+            height="100%"
+          />
         </div>
 
         <div className="game-info">
