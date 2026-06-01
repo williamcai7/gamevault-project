@@ -176,7 +176,7 @@ function GamePage({ games }) {
       {/* Trailer + Hero */}
       <section className="hero row g-4">
 
-        <div className="trailer-box">
+        <div className="trailer-box" aria-label={`${game.name} trailer`}>
           <ReactPlayer
             src={game.trailer}
             controls={true}
