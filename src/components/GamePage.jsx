@@ -174,7 +174,7 @@ function GamePage({ games }) {
     <main className="game-page container-fluid">
 
       {/* Trailer + Hero */}
-      <section className="hero row g-4">
+      <section className="hero row g-4" aria-label={`${game.name} trailer`}>
 
         <div className="trailer-box">
           <ReactPlayer
