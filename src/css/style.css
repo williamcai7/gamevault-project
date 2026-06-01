@@ -91,11 +91,13 @@ nav a {
 .trailer-box {
   width: 100%;
   height: 400px;
-  background: pink;
+  background: none;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
+.trailer-box
 
 .game-cover {
   display: none;
