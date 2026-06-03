@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from "react-router";
 import ReactPlayer from 'react-player';
-import { getDatabase, ref, set as firebaseSet, onValue } from 'firebase/database';
+import { getDatabase, ref, set as firebaseSet, onValue, push } from 'firebase/database';
 
 const platformIcons = {
   pc: "fa-windows",
@@ -49,27 +49,36 @@ function GamePage({ games }) {
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
   const [reviews, setReviews] = useState([]);
-  const [newReview, setNewReview] = useState({ user: "", text: ""})
+  const [newReview, setNewReview] = useState({ user: "", text: "" })
 
   useEffect(() => {
     const db = getDatabase();
 
     const gameRef = ref(db, `games/${gameId}`);
-
+    // getting the game data
     const unregisterFunction = onValue(gameRef, (snapshot) => {
       const gameData = snapshot.val();
 
       console.log("Firebase data:", gameData);
 
       setGame(gameData);
-
       if (gameData) {
-        setReviews(gameData.reviews || []);
+        const reviewsObject = gameData.reviews || {};
+
+        const reviewKeys = Object.keys(reviewsObject);
+
+        const reviewsArray = reviewKeys.map((key) => {
+          const singleReviewCopy = { ...reviewsObject[key] }; // copy review at key
+          singleReviewCopy.key = key; // save the key
+          return singleReviewCopy;
+        });
+
+        setReviews(reviewsArray);
       }
 
       setLoading(false);
     });
-
+    // clean up
     return () => unregisterFunction();
   }, [gameId]);
 
@@ -78,22 +87,32 @@ function GamePage({ games }) {
   }
 
   // review submission
-  function handleReviewSubmit(e) {
+  async function handleReviewSubmit(e) {
     e.preventDefault();
 
     if (!newReview.user.trim() || !newReview.text.trim()) {
       return;
     }
-
+    // probably remove the user field and just use user profile once we have login
     const review = {
       user: newReview.user,
       text: newReview.text,
     };
 
-    setReviews([review, ...reviews]);
-    setNewReview({ user: "", text: ""});
+    const db = getDatabase();
+    const reviewsRef = ref(db, `games/${gameId}/reviews`);
 
-    setShowReviewModal(false);
+    try {
+      await push(reviewsRef, review);
+
+      setNewReview({
+        user: "",
+        text: ""
+      });
+    }
+    catch (err) {
+      console.error("Failed to save review:", err);
+    }
   }
 
   // in cases where we don't have icons for it like Apple Macintosh we filter it out
@@ -102,11 +121,11 @@ function GamePage({ games }) {
   // genres
   const genreName = game.genres?.map((genre) => genre.name).join(" • ");
 
-  const genreList = game.genres?.map((genre)=>genre.name).join(", ")
+  const genreList = game.genres?.map((genre) => genre.name).join(", ")
 
   // aria label on platform icons
   const platformNames = platforms.map((platform) => platform.name).join(", ");
-  
+
   // Plaftform icons
   const platformIconsList = platforms.map((platform) => {
     const icon = platformIcons[platform.slug];
@@ -131,9 +150,9 @@ function GamePage({ games }) {
   });
 
   // reviews 
-  const reviewList = reviews.map((review, index) => (
+  const reviewList = reviews.map((review) => (
     <div
-      key={`${review.user}-${index}`} // incase a user makes multiple reviews
+      key={review.key}
       className="review"
     >
       <p>
@@ -256,7 +275,7 @@ function GamePage({ games }) {
             <strong>Release:</strong>{" "}
             {game.released || "To be released"}
           </div>
-          
+
           <div className="col-12 col-md-6">
             <strong>Developer:</strong>{" "}
             {game.developer}
