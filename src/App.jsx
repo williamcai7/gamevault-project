@@ -20,7 +20,7 @@ function App(props) {
   //effect to run when the component first loads
    useEffect(() => {
     const auth = getAuth();
-    onAuthStateChanged(auth, (firebaseUser) => {
+    const unregisterFunction = onAuthStateChanged(auth, (firebaseUser) => {
       if(firebaseUser) {
         console.log("signing in as", firebaseUser.displayName)
         console.log(firebaseUser);
@@ -30,7 +30,12 @@ function App(props) {
         console.log("signed out");
         setCurrentUser(null);
       }
-  })}, [])
+  })
+  function cleanup() {
+    unregisterFunction();
+  }
+  return cleanup;
+  }, [])
 
   // '*' path is our index/home page
   return (
