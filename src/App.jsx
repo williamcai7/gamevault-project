@@ -8,12 +8,29 @@ import ContactUsPage from './components/ContactUs';
 import HomePage from './components/HomePage';
 import GameDiscovery from './components/GameDiscovery';
 import ProfilePage from './components/Profile';
+import SignInPage from './components/SignInPage';
 
 import gameData from "./data/10games.json";
 
 import { getDatabase, ref, onValue } from 'firebase/database';
 
 function App(props) {
+  const [currentUser, setCurrentUser] = useState(null);
+  //effect to run when the component first loads
+   useEffect(() => {
+    const auth = getAuth();
+    onAuthStateChanged(auth, (firebaseUser) => {
+      if(firebaseUser) {
+        console.log("signing in as", firebaseUser.displayName)
+        console.log(firebaseUser);
+        setCurrentUser(firebaseUser);
+      }
+      else { //no user
+        console.log("signed out");
+        setCurrentUser(null);
+      }
+  })}, [])
+
   // '*' path is our index/home page
   return (
     <div>
@@ -25,6 +42,7 @@ function App(props) {
         <Route path='games/:gameId' element={<GamePage/>}></Route>
         <Route path='profile' element={<ProfilePage games={gameData.games}></ProfilePage>}></Route>
         <Route path='gamediscovery' element={<GameDiscovery></GameDiscovery>}></Route>
+        <Route path='signin' element={<SignInPage></SignInPage>}></Route>
       </Routes>
 
       <Footer/>
