@@ -2,7 +2,10 @@ import React from 'react';
 import { Link } from "react-router";
 import HamburgerMenu from './HamburgerMenu.jsx';
 
-function Navbar() {
+function Navbar(props) {
+
+  // If logged in, go to profile, otherwise sign in (when clicking profile icon)
+  const profileLink = props.currentUser ? '/profile' : "/signin";
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3">
       <Link
@@ -30,7 +33,7 @@ function Navbar() {
         </div>
 
         <div id="profile">
-          <Link to="/profile">
+          <Link to={profileLink}>
             <i className="fa fa-user-circle" aria-hidden="true"></i>
             <span className="visually-hidden">Profile</span>
           </Link>
