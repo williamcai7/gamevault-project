@@ -71,7 +71,9 @@ function GamePage({ games }) {
           const singleReviewCopy = { ...reviewsObject[key] }; // copy review at key
           singleReviewCopy.key = key; // save the key
           return singleReviewCopy;
-        });
+        })
+        .reverse()
+        .slice(0,6); // display recent 6 reviews
 
         setReviews(reviewsArray);
       }
