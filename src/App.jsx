@@ -40,7 +40,7 @@ function App(props) {
   // '*' path is our index/home page
   return (
     <div>
-      <Navbar />
+      <Navbar currentUser={currentUser}/>
       <Routes>
         <Route path='/' element={<HomePage />}></Route>
         <Route path='*' element={<Navigate to='/'/>}></Route>
