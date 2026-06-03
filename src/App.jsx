@@ -13,6 +13,7 @@ import SignInPage from './components/SignInPage';
 import gameData from "./data/10games.json";
 
 import { getDatabase, ref, onValue } from 'firebase/database';
+import { getAuth, onAuthStateChanged  } from 'firebase/auth';
 
 function App(props) {
   const [currentUser, setCurrentUser] = useState(null);
