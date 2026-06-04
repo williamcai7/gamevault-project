@@ -50,8 +50,11 @@ function GamePage({ games }) {
 
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
+
   const [reviews, setReviews] = useState([]);
   const [newReview, setNewReview] = useState({ user: "", text: "" })
+
+  const [discussions, setDiscussions] = useState([]);
   const [showDiscussionModal, setShowDiscussionModal] = useState(false);
   const [newDiscussion, setNewDiscussion] = useState({ title: "", content: "", author: "" });
 
@@ -67,6 +70,7 @@ function GamePage({ games }) {
 
       setGame(gameData);
       if (gameData) {
+        // getting reviews
         const reviewsObject = gameData.reviews || {};
 
         const reviewKeys = Object.keys(reviewsObject);
@@ -80,6 +84,19 @@ function GamePage({ games }) {
           .slice(0, 6); // display recent 6 reviews
 
         setReviews(reviewsArray);
+
+        // getting discussions
+        const discussionsObject = gameData.discussions || {};
+
+        const discussionKeys = Object.keys(discussionsObject);
+
+        const discussionsArray = discussionKeys.map((key) => {
+          const singleDiscussionCopy = { ...discussionsObject[key] }; // copy discussion at key
+          singleDiscussionCopy.key = key; // save the key
+          return singleDiscussionCopy;
+        });
+
+        setDiscussions(discussionsArray);
       }
 
       setLoading(false);
@@ -208,9 +225,9 @@ function GamePage({ games }) {
   ));
 
   // discussion board
-  const discussionList = game.discussions.map((post) => (
+  const discussionList = discussions.map((post) => (
     <div
-      key={post.title}
+      key={post.key}
       className="card mb-3"
     >
       <div className="card-body">
@@ -399,6 +416,8 @@ function GamePage({ games }) {
         {discussionList}
 
       </section>
+
+      {/* Discussion pop-up modal */}
       <Modal
         show={showDiscussionModal}
         onHide={() => setShowDiscussionModal(false)}
