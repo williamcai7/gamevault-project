@@ -12,8 +12,8 @@ import SignInPage from './components/SignInPage';
 
 import gameData from "./data/10games.json";
 
-import { getDatabase, ref, onValue } from 'firebase/database';
-import { getAuth, onAuthStateChanged  } from 'firebase/auth';
+import { getDatabase, ref, onValue, set } from 'firebase/database';
+import { getAuth, onAuthStateChanged } from 'firebase/auth';
 
 function App(props) {
   const [currentUser, setCurrentUser] = useState(null);
@@ -25,6 +25,13 @@ function App(props) {
         console.log("signing in as", firebaseUser.displayName)
         console.log(firebaseUser);
         setCurrentUser(firebaseUser);
+        
+        //store name and email using UID as key
+        const db = getDatabase()
+        set(ref(db, `users/${firebaseUser.uid}`), {
+          displayName: firebaseUser.displayName,
+          email : firebaseUser.email
+        })
       }
       else { //no user
         console.log("signed out");
@@ -46,7 +53,7 @@ function App(props) {
         <Route path='*' element={<Navigate to='/'/>}></Route>
         <Route path='contactus' element={<ContactUsPage></ContactUsPage>}></Route>
         <Route path='games/:gameId' element={<GamePage/>}></Route>
-        <Route path='profile' element={<ProfilePage games={gameData.games}></ProfilePage>}></Route>
+        <Route path='profile/:uid' element={<ProfilePage currentUser={currentUser} games={gameData.games}></ProfilePage>}></Route>
         <Route path='gamediscovery' element={<GameDiscovery></GameDiscovery>}></Route>
         <Route path='signin' element={<SignInPage></SignInPage>}></Route>
       </Routes>
