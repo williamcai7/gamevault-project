@@ -112,6 +112,30 @@ function HomePage() {
     return <GameTile key={game.id} game={game} />;
   });
 
+  const heroFeatureElements = HERO_FEATURES.map((feature) => (
+    <div className="hero-feature" key={feature.title}>
+      <i className={feature.icon}></i>
+      <h3>{feature.title}</h3>
+      <p>{feature.description}</p>
+    </div>
+  ));
+
+  const genrePillElements = ALL_GENRES.map(genre => (
+    <button
+      key={genre}
+      className={`genre-pill ${selectedGenres.has(genre) ? 'active' : ''}`}
+      onClick={() => {
+        setSelectedGenres(prev => {
+          const next = new Set(prev);
+          next.has(genre) ? next.delete(genre) : next.add(genre);
+          return next;
+        });
+      }}
+    >
+      {genre}
+    </button>
+  ));
+
   return (
     <main>
 
@@ -124,15 +148,8 @@ function HomePage() {
           and build your personal game library.
         </p>
 
-        <div className="hero-features">
-          {HERO_FEATURES.map((feature) => (
-            <div className="hero-feature" key={feature.title}>
-              <i className={feature.icon}></i>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-            </div>
-          ))}
-        </div>
+      <div className="hero-features">{heroFeatureElements}</div>
+
       </section>
 
       {/* search bar */}
@@ -144,66 +161,50 @@ function HomePage() {
         <button className={`filter-btn ${showFilters ? 'active' : ''}`} onClick={() => setShowFilters(v => !v)}>
           <i className="fa-solid fa-sliders"></i> Filter
         </button>
-        </div>
+      </div>
         
-        {showFilters && (
-  <div className="filter-panel">
+      {showFilters && (
+        <div className="filter-panel">
 
-    {/* Genre */}
-    <div className="filter-group">
-      <label>Genre</label>
-      <div className="genre-pills">
-        {ALL_GENRES.map(genre => (
-          <button
-            key={genre}
-            className={`genre-pill ${selectedGenres.has(genre) ? 'active' : ''}`}
-            onClick={() => {
-              setSelectedGenres(prev => {
-                const next = new Set(prev);
-                next.has(genre) ? next.delete(genre) : next.add(genre);
-                return next;
-              });
-            }}
-          >
-            {genre}
+          {/* Genre */}
+          <div className="filter-group">
+            <label>Genre</label>
+            <div className="genre-pills">{genrePillElements}</div>
+          </div>
+
+          {/* Min Rating */}
+          <div className="filter-group">
+            <label>Min Rating</label>
+            <div className="rating-btns">
+              {[0, 4, 4.5, 4.8].map(r => (
+                <button
+                  key={r}
+                  className={`rating-btn ${minRating === r ? 'active' : ''}`}
+                  onClick={() => setMinRating(r)}
+                >
+                  {r === 0 ? 'Any' : `⭐ ${r}+`}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Max Price */}
+          <div className="filter-group">
+            <label>Max Price: {maxPrice >= 70 ? 'Any' : `$${maxPrice}`}</label>
+            <input
+              type="range"
+              min="0" max="70" step="5"
+              value={maxPrice}
+              onChange={e => setMaxPrice(+e.target.value)}
+            />
+          </div>
+
+          {/* Clear */}
+          <button onClick={() => { setSelectedGenres(new Set()); setMinRating(0); setMaxPrice(70); }}>
+            Clear Filters
           </button>
-        ))}
-      </div>
-    </div>
 
-    {/* Min Rating */}
-    <div className="filter-group">
-      <label>Min Rating</label>
-      <div className="rating-btns">
-        {[0, 4, 4.5, 4.8].map(r => (
-          <button
-            key={r}
-            className={`rating-btn ${minRating === r ? 'active' : ''}`}
-            onClick={() => setMinRating(r)}
-          >
-            {r === 0 ? 'Any' : `⭐ ${r}+`}
-          </button>
-        ))}
-      </div>
-    </div>
-
-    {/* Max Price */}
-    <div className="filter-group">
-      <label>Max Price: {maxPrice >= 70 ? 'Any' : `$${maxPrice}`}</label>
-      <input
-        type="range"
-        min="0" max="70" step="5"
-        value={maxPrice}
-        onChange={e => setMaxPrice(+e.target.value)}
-      />
-    </div>
-
-    {/* Clear */}
-    <button onClick={() => { setSelectedGenres(new Set()); setMinRating(0); setMaxPrice(70); }}>
-      Clear Filters
-    </button>
-
-  </div>
+        </div>
 )}
 
       
