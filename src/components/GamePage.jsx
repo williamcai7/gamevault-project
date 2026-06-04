@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from "react-router";
 import ReactPlayer from 'react-player';
+import Modal from 'react-bootstrap/Modal';
+import Button from 'react-bootstrap/Button';
 import { getDatabase, ref, set as firebaseSet, onValue, push } from 'firebase/database';
 
 const platformIcons = {
@@ -50,6 +52,8 @@ function GamePage({ games }) {
   const [loading, setLoading] = useState(true);
   const [reviews, setReviews] = useState([]);
   const [newReview, setNewReview] = useState({ user: "", text: "" })
+  const [showDiscussionModal, setShowDiscussionModal] = useState(false);
+  const [newDiscussion, setNewDiscussion] = useState({ title: "", content: "", author: "" });
 
   useEffect(() => {
     const db = getDatabase();
@@ -72,8 +76,8 @@ function GamePage({ games }) {
           singleReviewCopy.key = key; // save the key
           return singleReviewCopy;
         })
-        .reverse()
-        .slice(0,6); // display recent 6 reviews
+          .reverse()
+          .slice(0, 6); // display recent 6 reviews
 
         setReviews(reviewsArray);
       }
@@ -114,6 +118,44 @@ function GamePage({ games }) {
     }
     catch (err) {
       console.error("Failed to save review:", err);
+    }
+  }
+
+  // discussion submission
+  async function handleDiscussionSubmit(e) {
+    e.preventDefault();
+
+    if (
+      !newDiscussion.title.trim() ||
+      !newDiscussion.content.trim() ||
+      !newDiscussion.author.trim()
+    ) {
+      return;
+    }
+
+    const discussion = {
+      title: newDiscussion.title,
+      content: newDiscussion.content,
+      author: newDiscussion.author,
+      date: new Date().toLocaleDateString(),
+      replies: 0
+    };
+
+    const db = getDatabase();
+    const discussionsRef = ref(db, `games/${gameId}/discussions`);
+
+    try {
+      await push(discussionsRef, discussion);
+
+      setNewDiscussion({
+        title: "",
+        content: "",
+        author: ""
+      });
+
+      setShowDiscussionModal(false);
+    } catch (err) {
+      console.error(err);
     }
   }
 
@@ -350,14 +392,73 @@ function GamePage({ games }) {
 
         <h2>Discussion Board</h2>
 
-        <button className="btn btn-dark w-100 mb-2">
+        <button className="btn btn-dark w-100 mb-2" onClick={() => setShowDiscussionModal(true)}>
           Start a Discussion
         </button>
 
         {discussionList}
 
       </section>
+      <Modal
+        show={showDiscussionModal}
+        onHide={() => setShowDiscussionModal(false)}
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Create Discussion</Modal.Title>
+        </Modal.Header>
 
+        <Modal.Body>
+
+          <form onSubmit={handleDiscussionSubmit}>
+
+            <input
+              className="form-control mb-3"
+              placeholder="Username"
+              value={newDiscussion.author}
+              onChange={(e) =>
+                setNewDiscussion({
+                  ...newDiscussion,
+                  author: e.target.value
+                })
+              }
+            />
+
+            <input
+              className="form-control mb-3"
+              placeholder="Discussion title"
+              value={newDiscussion.title}
+              onChange={(e) =>
+                setNewDiscussion({
+                  ...newDiscussion,
+                  title: e.target.value
+                })
+              }
+            />
+
+            <textarea
+              className="form-control mb-3"
+              rows="4"
+              placeholder="What do you want to discuss?"
+              value={newDiscussion.content}
+              onChange={(e) =>
+                setNewDiscussion({
+                  ...newDiscussion,
+                  content: e.target.value
+                })
+              }
+            />
+
+            <Button
+              variant="primary"
+              type="submit"
+            >
+              Create Discussion
+            </Button>
+
+          </form>
+
+        </Modal.Body>
+      </Modal>
     </main>
   );
 }
