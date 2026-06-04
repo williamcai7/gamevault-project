@@ -712,6 +712,7 @@ nav a {
   .game-cover { display: block; width: 60%; min-width: 250px; max-height: 250px; }
   .trailer-box { width: 60%; height: 600px; }
   .game-info { width: 35%; }
+  .review-container { flex-direction: row; flex-wrap: wrap; }
 
   /* Home page */
   .hero { padding: 4rem 2rem; }
