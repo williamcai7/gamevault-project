@@ -5,7 +5,7 @@ import HamburgerMenu from './HamburgerMenu.jsx';
 function Navbar(props) {
 
   // If logged in, go to profile, otherwise sign in (when clicking profile icon)
-  const profileLink = props.currentUser ? '/profile' : "/signin";
+  const profileLink = props.currentUser ? `/profile/${props.currentUser.uid}` : "/signin";
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3">
       <Link
