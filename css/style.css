@@ -370,6 +370,166 @@ nav a {
   font-weight: 600;
   padding: 0 0.75rem 0.75rem;
 }
+
+/* Filter Panel */
+.filter-panel {
+  background: white;
+  border-bottom: 1px solid #ddd;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #555;
+}
+
+/* Genre Pills */
+.genre-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.genre-pill {
+  padding: 5px 12px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: #444;
+  transition: all 0.15s;
+}
+
+.genre-pill:hover {
+  border-color: #222;
+  color: #222;
+}
+
+.genre-pill.active {
+  background: #222;
+  border-color: #222;
+  color: white;
+}
+
+/* Rating Buttons */
+.rating-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.rating-btn {
+  padding: 5px 12px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: #444;
+  transition: all 0.15s;
+}
+
+.rating-btn:hover {
+  border-color: #222;
+  color: #222;
+}
+
+.rating-btn.active {
+  background: #222;
+  border-color: #222;
+  color: white;
+}
+
+/* Price Slider */
+.filter-panel input[type="range"] {
+  width: 100%;
+  max-width: 260px;
+  accent-color: #222;
+}
+
+/* Clear Filters Button */
+.filter-panel > button {
+  align-self: flex-start;
+  padding: 6px 14px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.15s;
+}
+
+.filter-panel > button:hover {
+  border-color: #e00;
+  color: #e00;
+}
+
+/* Filter button active state */
+.filter-btn.active {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+
+/* Results count */
+.results-count {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #777;
+}
+
+/* No results */
+.no-results {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #888;
+}
+
+.no-results i {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+  color: #ccc;
+}
+
+.no-results button {
+  margin-top: 0.5rem;
+  padding: 7px 18px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+/* Filter panel responsive */
+@media (min-width: 768px) {
+  .filter-panel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .filter-group {
+    min-width: 180px;
+  }
+}
 /* Homepage Styling End */
 
 /* Profile Page Styling Start */

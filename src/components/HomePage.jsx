@@ -8,7 +8,7 @@ const GAMES_DATA = [
     genre: 'Action · Adventure',
     rating: 4.5,
     reviewCount: 1234,
-    price: '$69.99',
+    price: 69.99,
     img: 'https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg',
   },
   {
@@ -17,7 +17,7 @@ const GAMES_DATA = [
     genre: 'RPG · Souls-Like',
     rating: 4.8,
     reviewCount: 876,
-    price: '$59.99',
+    price: 59.99,
     img: 'https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg',
   },
   {
@@ -26,7 +26,7 @@ const GAMES_DATA = [
     genre: 'RPG',
     rating: 4.9,
     reviewCount: 502,
-    price: '$59.99',
+    price: 59.99,
     img: 'https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg',
   },
   {
@@ -35,7 +35,7 @@ const GAMES_DATA = [
     genre: 'Metroidvania · Difficult',
     rating: 4.7,
     reviewCount: 2100,
-    price: '$15.99',
+    price: 15.99,
     img: 'https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg',
   },
   {
@@ -44,7 +44,7 @@ const GAMES_DATA = [
     genre: 'RPG · Action',
     rating: 4.6,
     reviewCount: 340,
-    price: '$69.99',
+    price: 69.99,
     img: 'https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png',
   },
 ];
@@ -82,23 +82,31 @@ function GameTile({ game }) {
         </div>
       </div>
 
-      <div className="game-tile-price">{game.price}</div>
+      <div className="game-tile-price">${game.price.toFixed(2)}</div>
     </a>
   );
 }
 
 function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [showFilters, setShowFilters] = useState(false);
+  const [selectedGenres, setSelectedGenres] = useState(new Set());
+  const [minRating, setMinRating] = useState(0);
+  const [maxPrice, setMaxPrice] = useState(70);
+
+  const ALL_GENRES = useMemo(() => [...new Set(GAMES_DATA.map(g => g.genre))], []);
 
   const filteredGames = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
-    if (!q) return GAMES_DATA;
-    return GAMES_DATA.filter(
-      (game) =>
-        game.title.toLowerCase().includes(q) ||
-        game.genre.toLowerCase().includes(q)
-    );
-  }, [searchQuery]);
+    return GAMES_DATA.filter
+      (game => {
+        if (q && !game.title.toLowerCase().includes(q) && !game.genre.toLowerCase().includes(q)) return false;
+        if (selectedGenres.size > 0 && !game.genre.split(' · ').some(g => selectedGenres.has(g))) return false;
+        if (game.rating < minRating) return false;
+        if (maxPrice < 70 && game.price > maxPrice) return false; // needs price as number
+        return true;
+      });
+  }, [searchQuery, selectedGenres, minRating, maxPrice]);
   
   const gameElements = filteredGames.map((game) => {
     return <GameTile key={game.id} game={game} />;
@@ -133,10 +141,72 @@ function HomePage() {
         <button className="search-btn">
           <i className="fa-solid fa-magnifying-glass"></i>
         </button>
-        <button className="filter-btn">
+        <button className={`filter-btn ${showFilters ? 'active' : ''}`} onClick={() => setShowFilters(v => !v)}>
           <i className="fa-solid fa-sliders"></i> Filter
         </button>
+        </div>
+        
+        {showFilters && (
+  <div className="filter-panel">
+
+    {/* Genre */}
+    <div className="filter-group">
+      <label>Genre</label>
+      <div className="genre-pills">
+        {ALL_GENRES.map(genre => (
+          <button
+            key={genre}
+            className={`genre-pill ${selectedGenres.has(genre) ? 'active' : ''}`}
+            onClick={() => {
+              setSelectedGenres(prev => {
+                const next = new Set(prev);
+                next.has(genre) ? next.delete(genre) : next.add(genre);
+                return next;
+              });
+            }}
+          >
+            {genre}
+          </button>
+        ))}
       </div>
+    </div>
+
+    {/* Min Rating */}
+    <div className="filter-group">
+      <label>Min Rating</label>
+      <div className="rating-btns">
+        {[0, 4, 4.5, 4.8].map(r => (
+          <button
+            key={r}
+            className={`rating-btn ${minRating === r ? 'active' : ''}`}
+            onClick={() => setMinRating(r)}
+          >
+            {r === 0 ? 'Any' : `⭐ ${r}+`}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {/* Max Price */}
+    <div className="filter-group">
+      <label>Max Price: {maxPrice >= 70 ? 'Any' : `$${maxPrice}`}</label>
+      <input
+        type="range"
+        min="0" max="70" step="5"
+        value={maxPrice}
+        onChange={e => setMaxPrice(+e.target.value)}
+      />
+    </div>
+
+    {/* Clear */}
+    <button onClick={() => { setSelectedGenres(new Set()); setMinRating(0); setMaxPrice(70); }}>
+      Clear Filters
+    </button>
+
+  </div>
+)}
+
+      
 
       {/* game grid */}
       <section className="games-section">
@@ -159,7 +229,6 @@ function HomePage() {
           </div>
           )}
         </section>
-
     </main>
   );
 }
