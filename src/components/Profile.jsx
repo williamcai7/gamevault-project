@@ -1,9 +1,12 @@
 import React, { useState } from "react";
-
+import { getAuth, signOut } from 'firebase/auth';
+import { useNavigate } from "react-router";
 
 function ProfilePage(props) {
   const PLAYED_GAMES = props.games.slice(0,2)
   const [commentText, setCommentText] = useState("");
+  const auth = getAuth();
+  const navigate = useNavigate();
 
   const [comments, setComments] = useState([
     {
@@ -30,6 +33,11 @@ function ProfilePage(props) {
     setComments([newComment, ...comments]);
 
     setCommentText("");
+  }
+
+  function handleSignOut() {
+    signOut(auth).catch(err => console.log(err));
+    navigate('/');
   }
 
   const commentElements = comments.map((comment) => {
@@ -62,15 +70,6 @@ function ProfilePage(props) {
         <div className="col">
           <p className="header-number">5</p>
           <p>Comments</p>
-        </div>
-
-        <div className="col">
-          <a className="btn btn-dark btn-sm mb-3" href="./register.html">
-            Register
-          </a>
-          <a className="btn btn-dark btn-sm mb-3" href="./login.html">
-            Login
-          </a>
         </div>
       </div>
       <section className="games-played">
@@ -117,8 +116,11 @@ function ProfilePage(props) {
             <button className="post-btn" onClick={handlePostComment}>
               Post comment
             </button>
+
           </div>
         </div>
+        {/* TEMP because it is right next to post comment */}
+        <button className='btn btn-danger mb-4' onClick={handleSignOut}>Sign Out</button>
 
         <div className="comment-list">{commentElements}</div>
       </section>

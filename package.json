@@ -12,8 +12,12 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.2.0",
     "bootstrap": "^5.3.8",
+    "firebase": "^12.14.0",
     "react": "^19.2.5",
+    "react-bootstrap": "^2.10.10",
     "react-dom": "^19.2.5",
+    "react-firebaseui": "github:joelwross/firebaseui-web-react",
+    "react-player": "^3.4.0",
     "react-router": "^7.15.1"
   },
   "devDependencies": {

@@ -76,7 +76,7 @@ nav a {
 .trailer-box {
   width: 100%;
   height: 400px;
-  background: pink;
+  background: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -117,6 +117,7 @@ nav a {
 /* Reviews */
 .review-container {
   display: flex;
+  flex-direction: column;
   gap: 15px;
 }
 
@@ -124,7 +125,7 @@ nav a {
   padding: 10px;
   margin-top: 10px;
   border: 1px solid black;
-  width: 250px;
+  width: 100%;
 }
 
 /* Login Input */
@@ -547,6 +548,15 @@ nav a {
 
 /* Medium screens (≥768px) */
 @media (min-width: 768px) {
+  .review-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .review {
+    width: 250px;
+  }
+
   nav a {
     font-size: 1.5rem;
   }

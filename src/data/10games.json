@@ -14,6 +14,7 @@
       ],
       "rating": 4.5,
       "reviews_count": 1234,
+      "trailer": "https://www.youtube.com/watch?v=Ugb80d5lxEM",
       "parent_platforms": [
         {
           "platform": {
@@ -133,6 +134,7 @@
       ],
       "rating": 4.8,
       "reviews_count": 876,
+      "trailer": "https://www.youtube.com/watch?v=E3Huy2cdih0",
       "parent_platforms": [
         {
           "platform": {
@@ -176,7 +178,17 @@
           "image": "https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg"
         }
       ],
-      "discussions": []
+      "discussions": [{
+          "title": "Best starting build?",
+          "date": "2026-05-15",
+          "replies": 1,
+          "replyList": [
+            {
+              "user": "NightRunner",
+              "text": "Go for a stealth build early on, it’s way easier."
+            }
+          ]
+        }]
     },
     {
       "id": 3,
@@ -189,6 +201,7 @@
       ],
       "rating": 4.9,
       "reviews_count": 502,
+      "trailer": "https://www.youtube.com/watch?v=SKpSpvFCZRw",
       "parent_platforms": [
         {
           "platform": {
@@ -239,7 +252,17 @@
           "image": "https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg"
         }
       ],
-      "discussions": []
+      "discussions": [{
+          "title": "Best starting build?",
+          "date": "2026-05-15",
+          "replies": 1,
+          "replyList": [
+            {
+              "user": "NightRunner",
+              "text": "Go for a stealth build early on, it’s way easier."
+            }
+          ]
+        }]
     },
     {
       "id": 4,
@@ -255,6 +278,7 @@
       ],
       "rating": 4.7,
       "reviews_count": 2100,
+      "trailer": "https://www.youtube.com/watch?v=UAO2urG23S4",
       "parent_platforms": [
         {
           "platform": {
@@ -305,7 +329,17 @@
           "image": "https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg"
         }
       ],
-      "discussions": []
+      "discussions": [{
+          "title": "Best starting build?",
+          "date": "2026-05-15",
+          "replies": 1,
+          "replyList": [
+            {
+              "user": "NightRunner",
+              "text": "Go for a stealth build early on, it’s way easier."
+            }
+          ]
+        }]
     },
     {
       "id": 5,
@@ -321,6 +355,7 @@
       ],
       "rating": 4.6,
       "reviews_count": 340,
+      "trailer": "https://www.youtube.com/watch?v=sz9QWTcbXYE",
       "parent_platforms": [
         {
           "platform": {
@@ -357,7 +392,17 @@
           "image": "https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png"
         }
       ],
-      "discussions": []
+      "discussions": [{
+          "title": "Best starting build?",
+          "date": "2026-05-15",
+          "replies": 1,
+          "replyList": [
+            {
+              "user": "NightRunner",
+              "text": "Go for a stealth build early on, it’s way easier."
+            }
+          ]
+        }]
     },
     {
       "id": 6,
@@ -373,6 +418,7 @@
       ],
       "rating": 4.9,
       "reviews_count": 76521,
+      "trailer": "https://www.youtube.com/watch?v=TZ_G6XiHoUA",
       "parent_platforms": [
         {
           "platform": {
@@ -418,7 +464,17 @@
           "image": "https://upload.wikimedia.org/wikipedia/en/0/0c/Witcher_3_cover_art.jpg"
         }
       ],
-      "discussions": []
+      "discussions": [{
+          "title": "Best starting build?",
+          "date": "2026-05-15",
+          "replies": 1,
+          "replyList": [
+            {
+              "user": "NightRunner",
+              "text": "Go for a stealth build early on, it’s way easier."
+            }
+          ]
+        }]
     },
     {
       "id": 7,
@@ -434,6 +490,7 @@
       ],
       "rating": 4.9,
       "reviews_count": 54321,
+      "trailer": "https://www.youtube.com/watch?v=K0u_kAWLJOA",
       "parent_platforms": [
         {
           "platform": {
@@ -465,7 +522,17 @@
           "image": "https://upload.wikimedia.org/wikipedia/en/a/a7/God_of_War_4_cover.jpg"
         }
       ],
-      "discussions": []
+      "discussions": [{
+          "title": "Best starting build?",
+          "date": "2026-05-15",
+          "replies": 1,
+          "replyList": [
+            {
+              "user": "NightRunner",
+              "text": "Go for a stealth build early on, it’s way easier."
+            }
+          ]
+        }]
     },
     {
       "id": 8,
@@ -481,6 +548,7 @@
       ],
       "rating": 4.9,
       "reviews_count": 91234,
+      "trailer": "https://www.youtube.com/watch?v=1rPxiXXxftE",
       "parent_platforms": [
         {
           "platform": {
@@ -512,7 +580,17 @@
           "image": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg"
         }
       ],
-      "discussions": []
+      "discussions": [{
+          "title": "Best starting build?",
+          "date": "2026-05-15",
+          "replies": 1,
+          "replyList": [
+            {
+              "user": "NightRunner",
+              "text": "Go for a stealth build early on, it’s way easier."
+            }
+          ]
+        }]
     },
     {
       "id": 9,
@@ -528,6 +606,7 @@
       ],
       "rating": 4.5,
       "reviews_count": 32111,
+      "trailer": "https://www.youtube.com/watch?v=pTp3W0mlsJA",
       "parent_platforms": [
         {
           "platform": {
@@ -559,7 +638,17 @@
           "image": "https://upload.wikimedia.org/wikipedia/en/1/14/Halo_Infinite.png"
         }
       ],
-      "discussions": []
+      "discussions": [{
+          "title": "Best starting build?",
+          "date": "2026-05-15",
+          "replies": 1,
+          "replyList": [
+            {
+              "user": "NightRunner",
+              "text": "Go for a stealth build early on, it’s way easier."
+            }
+          ]
+        }]
     },
     {
       "id": 10,
@@ -575,6 +664,7 @@
       ],
       "rating": 4.8,
       "reviews_count": 120000,
+      "trailer": "https://www.youtube.com/watch?v=JSRtYpNRoN0",
       "parent_platforms": [
         {
           "platform": {
@@ -620,7 +710,17 @@
           "image": "https://upload.wikimedia.org/wikipedia/en/1/15/The_Elder_Scrolls_V_Skyrim_cover.png"
         }
       ],
-      "discussions": []
+      "discussions": [{
+          "title": "Best starting build?",
+          "date": "2026-05-15",
+          "replies": 1,
+          "replyList": [
+            {
+              "user": "NightRunner",
+              "text": "Go for a stealth build early on, it’s way easier."
+            }
+          ]
+        }]
     }
   ]
 }

@@ -3,7 +3,7 @@ import React, { useState, useMemo } from 'react';
 //this is just hardcoded data, will replace with API data later
 const GAMES_DATA = [
   {
-    id: 1,
+    id: 0,
     title: 'Cyber Punk',
     genre: 'Action · Adventure',
     rating: 4.5,
@@ -12,7 +12,7 @@ const GAMES_DATA = [
     img: 'https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg',
   },
   {
-    id: 2,
+    id: 1,
     title: 'Elden Ring',
     genre: 'RPG · Souls-Like',
     rating: 4.8,
@@ -21,7 +21,7 @@ const GAMES_DATA = [
     img: 'https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg',
   },
   {
-    id: 3,
+    id: 2,
     title: 'Persona 5 Royal',
     genre: 'RPG',
     rating: 4.9,
@@ -30,7 +30,7 @@ const GAMES_DATA = [
     img: 'https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg',
   },
   {
-    id: 4,
+    id: 3,
     title: 'Hollow Knight',
     genre: 'Metroidvania · Difficult',
     rating: 4.7,
@@ -39,7 +39,7 @@ const GAMES_DATA = [
     img: 'https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg',
   },
   {
-    id: 5,
+    id: 4,
     title: 'Final Fantasy VII: Remake',
     genre: 'RPG · Action',
     rating: 4.6,

@@ -514,7 +514,7 @@ nav a {
   flex-direction: column;
   align-items: flex-start;
   margin-bottom: 0.1rem;
-  gap: 0.1rem
+  gap: 0.1rem;
 }
 
 .author {
@@ -523,7 +523,7 @@ nav a {
 
 .timestamp {
   font-size: 13px;
-  color: #56707f
+  color: #56707f; 
 }
 
 .comment-text {
