@@ -9,6 +9,7 @@ import HomePage from './components/HomePage';
 import GameDiscovery from './components/GameDiscovery';
 import ProfilePage from './components/Profile';
 import SignInPage from './components/SignInPage';
+import DiscussionPage from './components/DiscussionPage';
 
 import gameData from "./data/10games.json";
 
@@ -56,6 +57,8 @@ function App(props) {
         <Route path='profile/:uid' element={<ProfilePage currentUser={currentUser} games={gameData.games}></ProfilePage>}></Route>
         <Route path='gamediscovery' element={<GameDiscovery></GameDiscovery>}></Route>
         <Route path='signin' element={<SignInPage></SignInPage>}></Route>
+
+        <Route path="games/:gameId/discussion/:discussionId" element={<DiscussionPage />}></Route>
       </Routes>
 
       <Footer/>
