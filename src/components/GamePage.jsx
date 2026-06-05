@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router";
 import ReactPlayer from "react-player";
 import DiscussionModal from "../components/DiscussionModal";
 import { getDatabase, ref, onValue, push } from "firebase/database";
+import { getAuth } from "firebase/auth";
 
 const platformIcons = {
   pc: "fa-windows",
@@ -47,7 +48,7 @@ function GamePage({ games }) {
   const [loading, setLoading] = useState(true);
 
   const [reviews, setReviews] = useState([]);
-  const [newReview, setNewReview] = useState({ user: "", text: "" });
+  const [newReview, setNewReview] = useState({ text: "" });
 
   const [discussions, setDiscussions] = useState([]);
   const [showDiscussionModal, setShowDiscussionModal] = useState(false);
@@ -116,13 +117,18 @@ function GamePage({ games }) {
   async function handleReviewSubmit(e) {
     e.preventDefault();
 
-    if (!newReview.user.trim() || !newReview.text.trim()) {
+    const auth = getAuth();
+    const currentUser = auth.currentUser;
+
+    if (!currentUser || !newReview.text.trim()) {
       return;
     }
-    // probably remove the user field and just use user profile once we have login
+
     const review = {
-      user: newReview.user,
+      user: currentUser.displayName,
+      userId: currentUser.uid,
       text: newReview.text,
+      createdAt: Date.now(),
     };
 
     const db = getDatabase();
@@ -132,7 +138,6 @@ function GamePage({ games }) {
       await push(reviewsRef, review);
 
       setNewReview({
-        user: "",
         text: "",
       });
     } catch (err) {
@@ -203,7 +208,7 @@ function GamePage({ games }) {
           </div>
 
           <small className="text-muted">
-            {Object.keys(post.replies).length} replies
+            {Object.keys(post.replies || {}).length} replies
           </small>
         </div>
       </div>
@@ -314,17 +319,10 @@ function GamePage({ games }) {
 
         <form onSubmit={handleReviewSubmit} className="mt-4">
           <h3>Write a Review</h3>
-          <label htmlFor="review-user">Username</label>
-          <input
-            id="review-user"
-            name="user"
-            type="text"
-            className="form-control mb-3"
-            placeholder="Your username"
-            value={newReview.user}
-            onChange={handleReviewInputChange}
-          />
-          <label htmlFor="review-text">Review</label>
+          <label htmlFor="review-text" className="visually-hidden">
+            {" "}
+            Add a review
+          </label>
           <textarea
             id="review-text"
             name="text"
