@@ -1,13 +1,14 @@
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
 import { getDatabase, ref, onValue, push } from "firebase/database";
+import { getAuth } from "firebase/auth";
 
 function DiscussionPage() {
   const { gameId, discussionId } = useParams();
 
   const [discussion, setDiscussion] = useState(null);
   const [replies, setReplies] = useState([]);
-  const [newReply, setNewReply] = useState({ author: "", text: "" });
+  const [newReply, setNewReply] = useState({ text: "" });
 
   function handleInputChange(event) {
     const fieldName = event.target.name;
@@ -57,7 +58,10 @@ function DiscussionPage() {
   async function handleReplySubmit(e) {
     e.preventDefault();
 
-    if (!newReply.author.trim() || !newReply.text.trim()) {
+    const auth = getAuth();
+    const currentUser = auth.currentUser;
+
+    if (!currentUser || !newReply.text.trim()) {
       return;
     }
 
@@ -70,12 +74,12 @@ function DiscussionPage() {
 
     try {
       await push(repliesRef, {
-        author: newReply.author,
+        author: currentUser.displayName,
+        userId: currentUser.uid,
         text: newReply.text,
       });
 
       setNewReply({
-        author: "",
         text: "",
       });
     } catch (err) {
@@ -98,7 +102,7 @@ function DiscussionPage() {
 
   return (
     <main className="container">
-      <h1 className="mt-5">{discussion.title}</h1>
+      <h1 className="mt-5npm">{discussion.title}</h1>
 
       <p>
         Posted by <strong>{discussion.author}</strong>
@@ -116,16 +120,6 @@ function DiscussionPage() {
 
       <form onSubmit={handleReplySubmit}>
         <h3>Add Reply</h3>
-        <label htmlFor="reply-author">Username</label>
-        <input
-          id="reply-author"
-          type="text"
-          name="author"
-          className="form-control mb-3"
-          placeholder="Username"
-          value={newReply.author}
-          onChange={handleInputChange}
-        />
 
         <label htmlFor="reply-text">Reply</label>
         <textarea
