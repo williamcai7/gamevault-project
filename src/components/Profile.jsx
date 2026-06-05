@@ -1,20 +1,53 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { getAuth, signOut } from 'firebase/auth';
-import { useNavigate } from "react-router";
+import { useNavigate, useParams } from "react-router";
+import { getDatabase, ref, onValue, push } from 'firebase/database';
 
 function ProfilePage(props) {
   const PLAYED_GAMES = props.games.slice(0,2)
   const [commentText, setCommentText] = useState("");
   const auth = getAuth();
   const navigate = useNavigate();
+  const { uid } = useParams();
+  const [comments, setComments] = useState([]);
+  const [profileUser, setProfileUser] = useState(null); // the profile being viewed, not currentuser
+  
+  // Load profile info from database
+  useEffect(() => {
+    const db = getDatabase();
+    const userRef = ref(db, `users/${uid}`);
 
-  const [comments, setComments] = useState([
-    {
-      author: "Kojima",
-      timestamp: "May 20, 2026",
-      text: "Hi Sponge Bob",
-    },
-  ]);
+    // returns a function that will "unregister" (turn off) the listener
+    const unregisterUser = onValue(userRef, (snapshot) => {
+      setProfileUser(snapshot.val());
+    })
+
+    function cleanup() {
+      unregisterUser();
+    }
+    return cleanup;
+  }, [uid])
+
+  useEffect(() => {
+    const db = getDatabase();
+    const commentsRef = ref(db, `comments/${uid}`);
+
+    const unregisterComments = onValue(commentsRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+         const keys = Object.keys(data);
+        const comments = keys.map((key) => ({...data[key], key}));
+        setComments(comments.reverse());
+      } else {
+        setComments([]);
+      }
+    })
+
+    function cleanup() {
+        unregisterComments();
+    }
+    return cleanup;
+  }, [uid])
 
   function handleInput(event) {
     setCommentText(event.target.value);
@@ -24,13 +57,14 @@ function ProfilePage(props) {
     if (commentText.trim() === "") {
       return;
     }
-    const newComment = {
-      author: "You",
-      timestamp: new Date().toLocaleString(),
-      text: commentText,
-    };
+    const db = getDatabase();
+    const commentsRef = ref(db, `comments/${uid}`);
 
-    setComments([newComment, ...comments]);
+    push(commentsRef, {
+      author: props.currentUser ? props.currentUser.displayName : 'Anonymous',
+      timestamp: new Date().toLocaleDateString(),
+      text: commentText,
+    })
 
     setCommentText("");
   }
@@ -42,7 +76,7 @@ function ProfilePage(props) {
 
   const commentElements = comments.map((comment) => {
     return (
-      <div className="comment" key={comment.timestamp}>
+      <div className="comment" key={comment.key}>
         <div className="comment-info">
           <span className="author">{comment.author}</span>
           <span className="timestamp">{comment.timestamp}</span>
@@ -55,7 +89,7 @@ function ProfilePage(props) {
   return (
     <main className="profile-page container">
       <header className="profile-header">
-        <h1>John Doe</h1>
+        <h1>{profileUser && profileUser.displayName}</h1>
         <p className="text-muted">Joined April 2026</p>
       </header>
       <div className="row">
