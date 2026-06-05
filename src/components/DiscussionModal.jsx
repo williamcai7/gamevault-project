@@ -4,108 +4,110 @@ import Button from "react-bootstrap/Button";
 import { getDatabase, ref, push } from "firebase/database";
 
 function DiscussionModal({ show, onHide, gameId }) {
-    const [newDiscussion, setNewDiscussion] = useState({
-        author: "",
-        title: "",
-        content: ""
-    });
+  const [newDiscussion, setNewDiscussion] = useState({
+    author: "",
+    title: "",
+    content: "",
+  });
 
-    async function handleSubmit(e) {
-        e.preventDefault();
+  function handleInputChange(event) {
+    const fieldName = event.target.name;
+    const fieldValue = event.target.value;
 
-        if (
-            !newDiscussion.author.trim() ||
-            !newDiscussion.title.trim() ||
-            !newDiscussion.content.trim()
-        ) {
-            return;
-        }
+    setNewDiscussion((prev) => ({
+      ...prev,
+      [fieldName]: fieldValue,
+    }));
+  }
 
-        const discussion = {
-            author: newDiscussion.author,
-            title: newDiscussion.title,
-            content: newDiscussion.content,
-            date: new Date().toLocaleDateString(),
-            replies: 0
-        };
+  async function handleSubmit(event) {
+    event.preventDefault();
 
-        const db = getDatabase();
-        const discussionsRef = ref(db, `games/${gameId}/discussions`);
-
-        try {
-            await push(discussionsRef, discussion);
-
-            setNewDiscussion({
-                author: "",
-                title: "",
-                content: ""
-            });
-
-            onHide();
-        } catch (err) {
-            console.error("Failed to create discussion:", err);
-        }
+    if (
+      !newDiscussion.author.trim() ||
+      !newDiscussion.title.trim() ||
+      !newDiscussion.content.trim()
+    ) {
+      return;
     }
 
-    return (
-        <Modal show={show} onHide={onHide}>
-            <Modal.Header closeButton>
-                <Modal.Title>Create Discussion</Modal.Title>
-            </Modal.Header>
+    const discussion = {
+      author: newDiscussion.author,
+      title: newDiscussion.title,
+      content: newDiscussion.content,
+      date: new Date().toLocaleDateString(),
+      replies: 0,
+    };
 
-            <Modal.Body>
+    const db = getDatabase();
+    const discussionsRef = ref(db, `games/${gameId}/discussions`);
 
-                <form onSubmit={handleSubmit}>
+    try {
+      await push(discussionsRef, discussion);
 
-                    <input
-                        className="form-control mb-3"
-                        placeholder="Username"
-                        value={newDiscussion.author}
-                        onChange={(e) =>
-                            setNewDiscussion({
-                                ...newDiscussion,
-                                author: e.target.value
-                            })
-                        }
-                    />
+      setNewDiscussion({
+        author: "",
+        title: "",
+        content: "",
+      });
 
-                    <input
-                        className="form-control mb-3"
-                        placeholder="Discussion title"
-                        value={newDiscussion.title}
-                        onChange={(e) =>
-                            setNewDiscussion({
-                                ...newDiscussion,
-                                title: e.target.value
-                            })
-                        }
-                    />
+      onHide();
+    } catch (err) {
+      console.error("Failed to create discussion:", err);
+    }
+  }
 
-                    <textarea
-                        className="form-control mb-3"
-                        rows="4"
-                        placeholder="What do you want to discuss?"
-                        value={newDiscussion.content}
-                        onChange={(e) =>
-                            setNewDiscussion({
-                                ...newDiscussion,
-                                content: e.target.value
-                            })
-                        }
-                    />
+  return (
+    <Modal show={show} onHide={onHide}>
+      <Modal.Header closeButton>
+        <Modal.Title>Create Discussion</Modal.Title>
+      </Modal.Header>
 
-                    <Button
-                        variant="primary"
-                        type="submit"
-                    >
-                        Create Discussion
-                    </Button>
+      <Modal.Body>
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="discussion-author">Username</label>
 
-                </form>
+          <input
+            id="discussion-author"
+            name="author"
+            type="text"
+            className="form-control mb-3"
+            placeholder="Username"
+            value={newDiscussion.author}
+            onChange={handleInputChange}
+          />
 
-            </Modal.Body>
-        </Modal>
-    );
+          <label htmlFor="discussion-title">Discussion Title</label>
+
+          <input
+            id="discussion-title"
+            name="title"
+            type="text"
+            className="form-control mb-3"
+            placeholder="Discussion title"
+            value={newDiscussion.title}
+            onChange={handleInputChange}
+          />
+
+          <label htmlFor="discussion-content">Discussion Content</label>
+
+          <textarea
+            id="discussion-content"
+            name="content"
+            className="form-control mb-3"
+            rows="4"
+            placeholder="What do you want to discuss?"
+            value={newDiscussion.content}
+            onChange={handleInputChange}
+          />
+
+          <Button variant="primary" type="submit">
+            Create Discussion
+          </Button>
+        </form>
+      </Modal.Body>
+    </Modal>
+  );
 }
 
 export default DiscussionModal;
