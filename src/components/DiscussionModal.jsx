@@ -2,10 +2,10 @@ import { useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
 import { getDatabase, ref, push } from "firebase/database";
+import { getAuth } from "firebase/auth";
 
 function DiscussionModal({ show, onHide, gameId }) {
   const [newDiscussion, setNewDiscussion] = useState({
-    author: "",
     title: "",
     content: "",
   });
@@ -23,8 +23,11 @@ function DiscussionModal({ show, onHide, gameId }) {
   async function handleSubmit(event) {
     event.preventDefault();
 
+    const auth = getAuth();
+    const currentUser = auth.currentUser;
+
     if (
-      !newDiscussion.author.trim() ||
+      !currentUser ||
       !newDiscussion.title.trim() ||
       !newDiscussion.content.trim()
     ) {
@@ -32,11 +35,12 @@ function DiscussionModal({ show, onHide, gameId }) {
     }
 
     const discussion = {
-      author: newDiscussion.author,
+      author: currentUser.displayName,
+      userId: currentUser.uid,
       title: newDiscussion.title,
       content: newDiscussion.content,
       date: new Date().toLocaleDateString(),
-      replies: 0,
+      replies: {},
     };
 
     const db = getDatabase();
@@ -46,7 +50,6 @@ function DiscussionModal({ show, onHide, gameId }) {
       await push(discussionsRef, discussion);
 
       setNewDiscussion({
-        author: "",
         title: "",
         content: "",
       });
@@ -65,18 +68,6 @@ function DiscussionModal({ show, onHide, gameId }) {
 
       <Modal.Body>
         <form onSubmit={handleSubmit}>
-          <label htmlFor="discussion-author">Username</label>
-
-          <input
-            id="discussion-author"
-            name="author"
-            type="text"
-            className="form-control mb-3"
-            placeholder="Username"
-            value={newDiscussion.author}
-            onChange={handleInputChange}
-          />
-
           <label htmlFor="discussion-title">Discussion Title</label>
 
           <input
