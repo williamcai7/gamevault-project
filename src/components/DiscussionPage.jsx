@@ -98,7 +98,7 @@ function DiscussionPage() {
 
   return (
     <main className="container">
-      <h1>{discussion.title}</h1>
+      <h1 className="mt-5">{discussion.title}</h1>
 
       <p>
         Posted by <strong>{discussion.author}</strong>
