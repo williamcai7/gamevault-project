@@ -86,6 +86,30 @@ function ProfilePage(props) {
     );
   });
 
+  const gameElements = PLAYED_GAMES.map((game) => {
+    const genreText = game.genres.map((g) => g.name).join(" · ")
+    return (
+      <a className="game-tile" href={`/games/${game.id}`} key={game.id}>
+        <div className="game-tile-img">
+          <img src={game.background_image} alt={game.name} />
+        </div>
+
+        <div className="game-tile-body">
+          <div className="game-tile-title">{game.name}</div>
+
+          <div className="game-tile-genre">{genreText}</div>
+
+          <div className="game-tile-rating">
+            <i className="fa-solid fa-star"></i> {game.rating} (
+            {game.reviews_count})
+          </div>
+        </div>
+
+        <div className="game-tile-price">{game.price}</div>
+      </a>
+    );
+  });
+        
   return (
     <main className="profile-page container">
       <header className="profile-header">
@@ -113,26 +137,7 @@ function ProfilePage(props) {
         </div>
 
         <div className="games-grid">
-          {PLAYED_GAMES.map((game) => (
-            <a className="game-tile" href={`/games/${game.id}`} key={game.id}>
-              <div className="game-tile-img">
-                <img src={game.background_image} alt={game.name} />
-              </div>
-
-              <div className="game-tile-body">
-                <div className="game-tile-title">{game.name}</div>
-
-                <div className="game-tile-genre">{game.genres.map((g) => g.name).join(" · ")}</div>
-
-                <div className="game-tile-rating">
-                  <i className="fa-solid fa-star"></i> {game.rating} (
-                  {game.reviews_count})
-                </div>
-              </div>
-
-              <div className="game-tile-price">{game.price}</div>
-            </a>
-          ))}
+          {gameElements}
         </div>
         <div className="game-cards"></div>
       </section>
