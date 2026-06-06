@@ -1,7 +1,8 @@
 import Dropdown from "react-bootstrap/Dropdown";
 import { Link } from "react-router";
 
-function HamburgerMenu() {
+function HamburgerMenu({ currentUser }) {
+  const profileLink = currentUser ? `/profile/${currentUser.uid}` : "/signin";
   return (
     <Dropdown>
       <Dropdown.Toggle variant="light" id="hamburger-dropdown">
@@ -10,7 +11,7 @@ function HamburgerMenu() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu>
-        <Dropdown.Item as={Link} to="/profile">
+        <Dropdown.Item as={Link} to={profileLink}>
           Profile
         </Dropdown.Item>
 

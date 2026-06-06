@@ -29,7 +29,7 @@ function Navbar(props) {
 
       <div className="nav-right">
         <div id="hamburger-menu">
-            <HamburgerMenu/>
+            <HamburgerMenu currentUser={props.currentUser}/>
         </div>
 
         <div id="profile">
