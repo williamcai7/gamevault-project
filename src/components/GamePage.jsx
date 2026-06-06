@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { useParams, Link } from "react-router";
+import { useParams, Link, useNavigate } from "react-router";
 import ReactPlayer from "react-player";
 import DiscussionModal from "../components/DiscussionModal";
 import { getDatabase, ref, onValue, push } from "firebase/database";
+import { getAuth } from "firebase/auth";
 
 const platformIcons = {
   pc: "fa-windows",
@@ -42,12 +43,14 @@ function addStars(rating) {
 // Game page component
 function GamePage({ games }) {
   const { gameId } = useParams();
+  const navigate = useNavigate();
+  const currentUser = getAuth().currentUser;
 
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const [reviews, setReviews] = useState([]);
-  const [newReview, setNewReview] = useState({ user: "", text: "" });
+  const [newReview, setNewReview] = useState({ text: "" });
 
   const [discussions, setDiscussions] = useState([]);
   const [showDiscussionModal, setShowDiscussionModal] = useState(false);
@@ -112,34 +115,6 @@ function GamePage({ games }) {
     return <p>Game not found.</p>;
   }
 
-  // review submission
-  async function handleReviewSubmit(e) {
-    e.preventDefault();
-
-    if (!newReview.user.trim() || !newReview.text.trim()) {
-      return;
-    }
-    // probably remove the user field and just use user profile once we have login
-    const review = {
-      user: newReview.user,
-      text: newReview.text,
-    };
-
-    const db = getDatabase();
-    const reviewsRef = ref(db, `games/${gameId}/reviews`);
-
-    try {
-      await push(reviewsRef, review);
-
-      setNewReview({
-        user: "",
-        text: "",
-      });
-    } catch (err) {
-      console.error("Failed to save review:", err);
-    }
-  }
-
   // in cases where we don't have icons for it like Apple Macintosh we filter it out
   const platforms = game.parent_platforms
     .map(({ platform }) => platform)
@@ -166,7 +141,7 @@ function GamePage({ games }) {
     );
   });
 
-  // reviews
+  // listing out all of the reviews to display
   const reviewList = reviews.map((review) => (
     <div key={review.key} className="review">
       <p>
@@ -203,14 +178,59 @@ function GamePage({ games }) {
           </div>
 
           <small className="text-muted">
-            {Object.keys(post.replies).length} replies
+            {Object.keys(post.replies || {}).length} replies
           </small>
         </div>
       </div>
     </Link>
   ));
 
+  // review submission
+  async function handleReviewSubmit(e) {
+    e.preventDefault();
+
+    const auth = getAuth();
+    const currentUser = auth.currentUser;
+
+    if (!currentUser) {
+      navigate("/signin");
+      return;
+    }
+
+    if (!newReview.text.trim()) {
+      return;
+    }
+
+    const review = {
+      user: currentUser.displayName,
+      userId: currentUser.uid,
+      text: newReview.text,
+      createdAt: Date.now(),
+    };
+
+    const db = getDatabase();
+    const reviewsRef = ref(db, `games/${gameId}/reviews`);
+
+    try {
+      await push(reviewsRef, review);
+
+      setNewReview({
+        text: "",
+      });
+    } catch (err) {
+      console.error("Failed to save review:", err);
+    }
+  }
+
   function handleDiscussionModalOpen() {
+    const currentUser = getAuth().currentUser;
+
+    if (!currentUser) {
+      alert("Please sign in to start a discussion.");
+      navigate("/signin");
+      return;
+    }
+
     setShowDiscussionModal(true);
   }
 
@@ -314,17 +334,16 @@ function GamePage({ games }) {
 
         <form onSubmit={handleReviewSubmit} className="mt-4">
           <h3>Write a Review</h3>
-          <label htmlFor="review-user">Username</label>
-          <input
-            id="review-user"
-            name="user"
-            type="text"
-            className="form-control mb-3"
-            placeholder="Your username"
-            value={newReview.user}
-            onChange={handleReviewInputChange}
-          />
-          <label htmlFor="review-text">Review</label>
+
+          {!currentUser && (
+            <p className="alert alert-warning">
+              Please <Link to="/signin">sign in</Link> to write a review.
+            </p>
+          )}
+          
+          <label htmlFor="review-text" className="visually-hidden">
+            Add a review
+          </label>
           <textarea
             id="review-text"
             name="text"
@@ -333,9 +352,14 @@ function GamePage({ games }) {
             placeholder="Write your review..."
             value={newReview.text}
             onChange={handleReviewInputChange}
+            disabled={!currentUser}
           />
 
-          <button type="submit" className="btn btn-primary">
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={!currentUser}
+          >
             Submit Review
           </button>
         </form>
