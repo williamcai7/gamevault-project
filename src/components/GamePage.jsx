@@ -258,14 +258,14 @@ function GamePage({ games }) {
             className="game-cover"
           />
 
-          <h1>{game.name}</h1>
+          <h1 className="mt-3">{game.name}</h1>
 
-          <p className="genres">
+          <p className="genres mt-3">
             {genreName} {/*eg: Action. Adventure. Fighting. */}
           </p>
 
           <div
-            className="rating"
+            className="rating mt-3"
             role="img"
             aria-label={`Rating ${game.rating} out of 5`}
           >
@@ -276,17 +276,15 @@ function GamePage({ games }) {
           </div>
 
           <div
-            className="platforms"
+            className="platforms mt-3"
             role="img"
             aria-label={`Available on ${platformNames}`}
           >
             {platformIconsList}
           </div>
 
-          <div className="d-grid gap-2">
-            <button className="btn btn-primary">Add</button>
-
-            <button className="btn btn-secondary">Other Action</button>
+          <div className="d-grid">
+            <h2 className="mt-3">${game.price}</h2>
           </div>
         </div>
       </section>
