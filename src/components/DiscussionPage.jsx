@@ -1,10 +1,12 @@
-import { useParams } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import { getDatabase, ref, onValue, push } from "firebase/database";
 import { getAuth } from "firebase/auth";
 
 function DiscussionPage() {
   const { gameId, discussionId } = useParams();
+  const navigate = useNavigate();
+  const currentUser = getAuth().currentUser;
 
   const [discussion, setDiscussion] = useState(null);
   const [replies, setReplies] = useState([]);
@@ -61,7 +63,13 @@ function DiscussionPage() {
     const auth = getAuth();
     const currentUser = auth.currentUser;
 
-    if (!currentUser || !newReply.text.trim()) {
+    if (!currentUser) {
+      alert("Please sign in to reply to this discussion.");
+      navigate("/signin");
+      return;
+    }
+
+    if (!newReply.text.trim()) {
       return;
     }
 
@@ -77,6 +85,7 @@ function DiscussionPage() {
         author: currentUser.displayName,
         userId: currentUser.uid,
         text: newReply.text,
+        createdAt: Date.now(),
       });
 
       setNewReply({
@@ -88,13 +97,20 @@ function DiscussionPage() {
   }
 
   if (!discussion) {
-    return <p>discussion not found.</p>;
+    return <p>Loading discussion...</p>;
   }
 
   const replyList = replies.map((reply) => (
     <div key={reply.key} className="card mb-3">
       <div className="card-body">
-        <strong>{reply.author}</strong>
+        <div className="d-flex justify-content-between">
+          <strong>{reply.author}</strong>
+
+          <small className="text-muted">
+            {new Date(reply.createdAt).toLocaleString()}
+          </small>
+        </div>
+
         <p className="mb-0">{reply.text}</p>
       </div>
     </div>
@@ -102,7 +118,7 @@ function DiscussionPage() {
 
   return (
     <main className="container">
-      <h1 className="mt-5npm">{discussion.title}</h1>
+      <h1 className="mt-5">{discussion.title}</h1>
 
       <p>
         Posted by <strong>{discussion.author}</strong>
@@ -112,11 +128,11 @@ function DiscussionPage() {
 
       <hr />
 
-      <h2>Replies</h2>
-
-      {replyList}
-
-      <hr />
+      {!currentUser && (
+        <div className="alert alert-warning">
+          Please sign in to reply to this discussion.
+        </div>
+      )}
 
       <form onSubmit={handleReplySubmit}>
         <h3>Add Reply</h3>
@@ -132,12 +148,23 @@ function DiscussionPage() {
           placeholder="Write your reply..."
           value={newReply.text}
           onChange={handleInputChange}
+          disabled={!currentUser}
         />
 
-        <button type="submit" className="btn btn-primary">
+        <button
+          type="submit"
+          className="btn btn-primary"
+          disabled={!currentUser}
+        >
           Submit Reply
         </button>
       </form>
+
+      <hr />
+
+      <h2>Replies</h2>
+
+      {replyList}
     </main>
   );
 }
