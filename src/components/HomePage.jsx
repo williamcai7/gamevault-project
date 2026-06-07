@@ -104,14 +104,16 @@ function HomePage() {
   const [minRating, setMinRating] = useState(0);
   const [maxPrice, setMaxPrice] = useState(70);
 
-  const ALL_GENRES = useMemo(() => [...new Set(GAMES_DATA.map(g => g.genre))], []);
+  const ALL_GENRES = useMemo(() => [
+  ...new Set(GAMES_DATA.flatMap(g => g.genre.split(' · ')))
+  ], []);
 
   const filteredGames = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     return GAMES_DATA.filter
       (game => {
         if (q && !game.title.toLowerCase().includes(q) && !game.genre.toLowerCase().includes(q)) return false;
-        if (selectedGenres.size > 0 && !game.genre.split(' · ').some(g => selectedGenres.has(g))) return false;
+        if (selectedGenres.size > 0 && ![...selectedGenres].every(g => game.genre.split(' · ').includes(g))) return false;
         if (game.rating < minRating) return false;
         if (maxPrice < 70 && game.price > maxPrice) return false; // needs price as number
         return true;
