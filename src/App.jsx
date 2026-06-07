@@ -47,7 +47,7 @@ function App(props) {
 
   // '*' path is our index/home page
   return (
-    <div>
+    <div className='app-wrapper'>
       <Navbar currentUser={currentUser}/>
       <Routes>
         <Route path='/' element={<HomePage />}></Route>
