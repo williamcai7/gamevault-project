@@ -3,6 +3,7 @@
     {
       "id": 1,
       "name": "Cyberpunk 2077",
+      "price": 69.99,
       "background_image": "https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg",
       "genres": [
         {
@@ -123,6 +124,7 @@
     {
       "id": 2,
       "name": "Elden Ring",
+      "price": 69.99,
       "background_image": "https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg",
       "genres": [
         {
@@ -193,6 +195,7 @@
     {
       "id": 3,
       "name": "Persona 5 Royal",
+      "price": 69.99,
       "background_image": "https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg",
       "genres": [
         {
@@ -267,6 +270,7 @@
     {
       "id": 4,
       "name": "Hollow Knight",
+      "price": 19.99,
       "background_image": "https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg",
       "genres": [
         {
@@ -344,6 +348,7 @@
     {
       "id": 5,
       "name": "Final Fantasy VII: Remake",
+      "price": 69.99,
       "background_image": "https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png",
       "genres": [
         {
@@ -407,6 +412,7 @@
     {
       "id": 6,
       "name": "The Witcher 3: Wild Hunt",
+      "price": 39.99,
       "background_image": "https://upload.wikimedia.org/wikipedia/en/0/0c/Witcher_3_cover_art.jpg",
       "genres": [
         {
@@ -479,6 +485,7 @@
     {
       "id": 7,
       "name": "God of War (2018)",
+      "price": 19.99,
       "background_image": "https://upload.wikimedia.org/wikipedia/en/a/a7/God_of_War_4_cover.jpg",
       "genres": [
         {
@@ -536,6 +543,7 @@
     },
     {
       "id": 8,
+      "price": 69.99,
       "name": "The Legend of Zelda: Breath of the Wild",
       "background_image": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg",
       "genres": [
@@ -595,6 +603,7 @@
     {
       "id": 9,
       "name": "Halo Infinite",
+      "price": 59.99,
       "background_image": "https://upload.wikimedia.org/wikipedia/en/1/14/Halo_Infinite.png",
       "genres": [
         {
@@ -653,6 +662,7 @@
     {
       "id": 10,
       "name": "Skyrim",
+      "price": 19.99,
       "background_image": "https://upload.wikimedia.org/wikipedia/en/1/15/The_Elder_Scrolls_V_Skyrim_cover.png",
       "genres": [
         {

@@ -1,53 +1,63 @@
 import React, { useState, useMemo } from 'react';
 
-//this is just hardcoded data, will replace with API data later
-const GAMES_DATA = [
-  {
-    id: 0,
-    title: 'Cyber Punk',
-    genre: 'Action · Adventure',
-    rating: 4.5,
-    reviewCount: 1234,
-    price: 69.99,
-    img: 'https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg',
-  },
-  {
-    id: 1,
-    title: 'Elden Ring',
-    genre: 'RPG · Souls-Like',
-    rating: 4.8,
-    reviewCount: 876,
-    price: 59.99,
-    img: 'https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg',
-  },
-  {
-    id: 2,
-    title: 'Persona 5 Royal',
-    genre: 'RPG',
-    rating: 4.9,
-    reviewCount: 502,
-    price: 59.99,
-    img: 'https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg',
-  },
-  {
-    id: 3,
-    title: 'Hollow Knight',
-    genre: 'Metroidvania · Difficult',
-    rating: 4.7,
-    reviewCount: 2100,
-    price: 15.99,
-    img: 'https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg',
-  },
-  {
-    id: 4,
-    title: 'Final Fantasy VII: Remake',
-    genre: 'RPG · Action',
-    rating: 4.6,
-    reviewCount: 340,
-    price: 69.99,
-    img: 'https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png',
-  },
-];
+import gamesJson from '../data/10games.json';
+const GAMES_DATA = gamesJson.games.map(game => ({
+  id: game.id,
+  title: game.name,
+  genre: game.genres.map(g => g.name).join(' · '),
+  rating: game.rating,
+  reviewCount: game.reviews_count,
+  img: game.background_image,
+  price: game.price,   // add this line
+}));
+
+// const GAMES_DATA = [
+//   {
+//     id: 0,
+//     title: 'Cyber Punk',
+//     genre: 'Action · Adventure',
+//     rating: 4.5,
+//     reviewCount: 1234,
+//     price: 69.99,
+//     img: 'https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg',
+//   },
+//   {
+//     id: 1,
+//     title: 'Elden Ring',
+//     genre: 'RPG · Souls-Like',
+//     rating: 4.8,
+//     reviewCount: 876,
+//     price: 59.99,
+//     img: 'https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg',
+//   },
+//   {
+//     id: 2,
+//     title: 'Persona 5 Royal',
+//     genre: 'RPG',
+//     rating: 4.9,
+//     reviewCount: 502,
+//     price: 59.99,
+//     img: 'https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg',
+//   },
+//   {
+//     id: 3,
+//     title: 'Hollow Knight',
+//     genre: 'Metroidvania · Difficult',
+//     rating: 4.7,
+//     reviewCount: 2100,
+//     price: 15.99,
+//     img: 'https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg',
+//   },
+//   {
+//     id: 4,
+//     title: 'Final Fantasy VII: Remake',
+//     genre: 'RPG · Action',
+//     rating: 4.6,
+//     reviewCount: 340,
+//     price: 69.99,
+//     img: 'https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png',
+//   },
+// ];
 
 const HERO_FEATURES = [
   {
