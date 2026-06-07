@@ -1,22 +1,62 @@
 import React, { useState, useEffect } from "react";
+import gamesJson from '../data/10games.json';
+import GameTile from "./GameTile";
+
+
+
+const GAMES_DATA = gamesJson.games.map(game => ({
+  id: game.id,
+  title: game.name,
+  genre: game.genres.map(g => g.name).join(' · '),
+  rating: game.rating,
+  reviewCount: game.reviews_count,
+  img: game.background_image,
+  price: game.price,   // add this line
+  summary: game.summary,
+}));
 
 // Just tack on whatever genre or question type needed.
 // Chain questions by having keys as answer choices
 // Ex: Select RPG -> 'What draws you to RPGs'
 const QuestionsBank = {
   start: {
-    label: "What's your favorite genre?",
-    options: ["RPG", "Shooter", "Strategy", "Platformer"],
+    label: "What kind of experience are you after?",
+    options: ["Story & World", "Combat & Challenge", "Shooting", "Exploration"],
   },
-  RPG: {
-    label: "What draws you to RPGs?",
-    options: ["Deep lore", "Open exploration", "Character builds", "Story choices"],
+
+  "Story & World": {
+    label: "What draws you most to a story?",
+    options: ["Fantasy", "Mythology", "Mercenary", "Turn-based"],
   },
-  Shooter: {
-    label: "What do you love about shooters?",
-    options: ["Competitive PvP", "Co-op missions", "Fast movement", "Tactical gameplay"],
+
+  "Combat & Challenge": {
+    label: "How do you like your combat?",
+    options: ["Souls-like", "Action", "Difficult", "Monsters"],
+  },
+
+  "Shooting": {
+    label: "What's your shooter style?",
+    options: ["Survival", "Shooter", "Halo", "Banished"],
+  },
+
+  "Exploration": {
+    label: "What kind of world do you want to explore?",
+    options: ["Open-world", "Kingdom", "Prophecy", "Ruined"],
   },
 };
+
+function filterGames(answers) {
+  const terms = answers.map((a) => a.answer.toLowerCase());
+
+  return GAMES_DATA.filter((game) => {
+    const genre = game.genre.toLowerCase();
+    const summary = game.summary.toLowerCase();
+
+    return terms.some(
+      (term) => genre.includes(term) || summary.includes(term)
+    );
+  });
+}
 
 // Shows the above questionsbank questions
 function Question(props) {
@@ -50,9 +90,31 @@ function RenderContent(props) {
         </div>
       )
     }
+
+    const results = filterGames(props.answers);
     // until we can filter a db for tags
+
+    const list = props.answers.map((a) => a.answer).join(" -> ");
+    let gameContent;
+    if (results.length === 0) {
+      gameContent = <p className="text-muted">No matching games found.</p>
+    } else {
+      gameContent = (
+        <div className="games-grid">
+          {results.map((game) => <GameTile key={game.id} game={game} />)}
+        </div>
+      )
+    }
     return (
-      <p className="form-label">Recommendations coming soon.</p>
+      <div>
+        <p className="text-muted mb-3" style={{ fontSize: "13px" }}>
+          Based on: {list}
+        </p>
+        {gameContent}
+        <button type="button" className="btn btn-secondary mt-2" onClick={props.onRestart}>
+          Start over
+        </button>
+      </div>
     );
 }
 
@@ -72,6 +134,11 @@ export default function GameDiscovery() {
     const prevKey = prevAnswers.length > 0 ? prevAnswers[prevAnswers.length - 1].answer : "start";
     setAnswers(prevAnswers);
     setCurrKey(prevKey);
+  }
+
+  const handleRestart = () => {
+    setAnswers([]);
+    setCurrKey('start');
   }
   //useEffect(() => {console.log(answers);}, [answers]);
   
@@ -94,7 +161,7 @@ export default function GameDiscovery() {
         <div className="col-lg-7 col-md-9">
           <h1 className="text-center">Game Discovery Survey</h1>
           <RenderContent currKey={currKey} currQuestion={currQuestion} 
-          answers={answers} onAnswer={handleAnswer} onBack={handleBack}/>
+          answers={answers} onAnswer={handleAnswer} onBack={handleBack} onRestart={handleRestart}/>
         </div>
       </div>
     </main>
