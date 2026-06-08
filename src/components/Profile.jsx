@@ -1,17 +1,29 @@
-import React, { useState, useEffect } from "react";
-import { getAuth, signOut } from 'firebase/auth';
+import { getAuth, signOut } from "firebase/auth";
+import {
+  getDatabase,
+  onValue,
+  push,
+  ref,
+  remove,
+  update,
+} from "firebase/database";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { getDatabase, ref, onValue, push } from 'firebase/database';
+import GameTile from "./GameTile";
 
 function ProfilePage(props) {
-  const PLAYED_GAMES = props.games.slice(0,2)
-  const [commentText, setCommentText] = useState("");
+  const currentUser = props.currentUser;
+  const games = props.games;
   const auth = getAuth();
   const navigate = useNavigate();
   const { uid } = useParams();
+  const [commentText, setCommentText] = useState("");
   const [comments, setComments] = useState([]);
   const [profileUser, setProfileUser] = useState(null); // the profile being viewed, not currentuser
-  
+  const [playedGameIds, setPlayedGameIds] = useState([]);
+  const [selectedGame, setSelectedGame] = useState("");
+  const isOwnProfile = currentUser && currentUser.uid === uid;
+
   // Load profile info from database
   useEffect(() => {
     const db = getDatabase();
@@ -20,13 +32,33 @@ function ProfilePage(props) {
     // returns a function that will "unregister" (turn off) the listener
     const unregisterUser = onValue(userRef, (snapshot) => {
       setProfileUser(snapshot.val());
-    })
+    });
 
     function cleanup() {
       unregisterUser();
     }
     return cleanup;
-  }, [uid])
+  }, [uid]);
+
+  useEffect(() => {
+    const db = getDatabase();
+    const playedGamesRef = ref(db, `users/${uid}/games`);
+
+    const unregisterPlayedGames = onValue(playedGamesRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        const gameIds = Object.keys(data);
+        setPlayedGameIds(gameIds);
+      } else {
+        setPlayedGameIds([]);
+      }
+    });
+
+    function cleanup() {
+      unregisterPlayedGames();
+    }
+    return cleanup;
+  }, [uid]);
 
   useEffect(() => {
     const db = getDatabase();
@@ -35,19 +67,21 @@ function ProfilePage(props) {
     const unregisterComments = onValue(commentsRef, (snapshot) => {
       const data = snapshot.val();
       if (data) {
-         const keys = Object.keys(data);
-        const comments = keys.map((key) => ({...data[key], key}));
-        setComments(comments.reverse());
+        const keys = Object.keys(data);
+        const commentList = keys.map((key) => {
+          return { ...data[key], key };
+        });
+        setComments(commentList.reverse());
       } else {
         setComments([]);
       }
-    })
+    });
 
     function cleanup() {
-        unregisterComments();
+      unregisterComments();
     }
     return cleanup;
-  }, [uid])
+  }, [uid]);
 
   function handleInput(event) {
     setCommentText(event.target.value);
@@ -61,17 +95,54 @@ function ProfilePage(props) {
     const commentsRef = ref(db, `comments/${uid}`);
 
     push(commentsRef, {
-      author: props.currentUser ? props.currentUser.displayName : 'Anonymous',
+      author: props.currentUser ? props.currentUser.displayName : "Anonymous",
       timestamp: new Date().toLocaleDateString(),
       text: commentText,
-    })
+    });
 
     setCommentText("");
   }
 
+  async function handleAddGame() {
+    if (!isOwnProfile || !selectedGame) {
+      return;
+    }
+
+    const db = getDatabase();
+    const userGameRef = ref(db, `users/${uid}/games/${selectedGame}`);
+
+    try {
+      await update(userGameRef, {
+        createdAt: Date.now(),
+      });
+      setSelectedGame("");
+    } catch (err) {
+      console.error("Failed to add game:", err);
+    }
+  }
+
+  async function handleRemoveGame(gameId) {
+    if (!isOwnProfile) {
+      return;
+    }
+
+    const db = getDatabase();
+    const userGameRef = ref(db, `users/${uid}/games/${gameId}`);
+
+    try {
+      await remove(userGameRef);
+    } catch (err) {
+      console.error("Failed to remove game:", err);
+    }
+  }
+
+  function handleSelectGame(event) {
+    setSelectedGame(event.target.value);
+  }
+
   function handleSignOut() {
-    signOut(auth).catch(err => console.log(err));
-    navigate('/');
+    signOut(auth).catch((err) => console.log(err));
+    navigate("/");
   }
 
   const commentElements = comments.map((comment) => {
@@ -86,30 +157,47 @@ function ProfilePage(props) {
     );
   });
 
-  const gameElements = PLAYED_GAMES.map((game) => {
-    const genreText = game.genres.map((g) => g.name).join(" · ")
+  const playedGames = games.filter((game) => {
+    return playedGameIds.includes(String(game.id));
+  });
+
+  const availableGames = games.filter((game) => {
+    return !playedGameIds.includes(String(game.id));
+  });
+
+  const availableGameOptions = availableGames.map((game) => {
     return (
-      <a className="game-tile" href={`/games/${game.id}`} key={game.id}>
-        <div className="game-tile-img">
-          <img src={game.background_image} alt={game.name} />
-        </div>
-
-        <div className="game-tile-body">
-          <div className="game-tile-title">{game.name}</div>
-
-          <div className="game-tile-genre">{genreText}</div>
-
-          <div className="game-tile-rating">
-            <i className="fa-solid fa-star"></i> {game.rating} (
-            {game.reviews_count})
-          </div>
-        </div>
-
-        <div className="game-tile-price">{game.price}</div>
-      </a>
+      <option value={game.id} key={game.id}>
+        {game.name}
+      </option>
     );
   });
-        
+
+  const gameElements = playedGames.map((game) => {
+    const gameCard = {
+      id: game.id,
+      title: game.name,
+      genre: game.genres.map((g) => g.name).join(" · "),
+      rating: game.rating,
+      reviewCount: game.reviews_count,
+      img: game.background_image,
+      price: game.price,
+    };
+
+    return (
+      <div className="profile-games" key={game.id}>
+        <GameTile game={gameCard}></GameTile>
+        <button
+          className="btn btn-outline-danger remove-btn"
+          type="button"
+          onClick={() => handleRemoveGame(game.id)}
+        >
+          Remove
+        </button>
+      </div>
+    );
+  });
+
   return (
     <main className="profile-page container">
       <header className="profile-header">
@@ -118,7 +206,7 @@ function ProfilePage(props) {
       </header>
       <div className="row">
         <div className="col">
-          <p className="header-number">8</p>
+          <p className="header-number">{playedGames.length}</p>
           <p>Games</p>
         </div>
         <div className="col">
@@ -132,14 +220,26 @@ function ProfilePage(props) {
       </div>
       <section className="games-played">
         <div className="games-played-header">
-          <h2 className="">Games You've Played</h2>
-          <button className="btn btn-primary add-game-btn">Add Game</button>
+          <h2>Games You've Played</h2>
         </div>
-
-        <div className="games-grid">
-          {gameElements}
+        <div className="add-game">
+          <select
+            className="form-select"
+            value={selectedGame}
+            onChange={handleSelectGame}
+          >
+            <option value="">Select a game</option>
+            {availableGameOptions}
+          </select>
+          <button
+            className="btn btn-primary add-btn"
+            type="button"
+            onClick={handleAddGame}
+          >
+            Add Game
+          </button>
         </div>
-        <div className="game-cards"></div>
+        <div className="games-grid">{gameElements}</div>
       </section>
 
       <section className="comment-thread">
@@ -152,14 +252,23 @@ function ProfilePage(props) {
               value={commentText}
               onChange={handleInput}
             />
-            <button className="post-btn" onClick={handlePostComment}>
+            <button
+              className="post-btn"
+              type="button"
+              onClick={handlePostComment}
+            >
               Post comment
             </button>
-
           </div>
         </div>
         {/* TEMP because it is right next to post comment */}
-        <button className='btn btn-danger mb-4' onClick={handleSignOut}>Sign Out</button>
+        <button
+          className="btn btn-danger mb-4"
+          type="button"
+          onClick={handleSignOut}
+        >
+          Sign Out
+        </button>
 
         <div className="comment-list">{commentElements}</div>
       </section>
