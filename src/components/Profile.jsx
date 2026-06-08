@@ -121,11 +121,12 @@ function ProfilePage(props) {
     }
   }
 
-  async function handleRemoveGame(gameId) {
+  async function handleRemoveGame(event) {
     if (!isOwnProfile) {
       return;
     }
 
+    const gameId = event.target.value;
     const db = getDatabase();
     const userGameRef = ref(db, `users/${uid}/games/${gameId}`);
 
@@ -186,11 +187,12 @@ function ProfilePage(props) {
 
     return (
       <div className="profile-games" key={game.id}>
-        <GameTile game={gameCard}></GameTile>
+        <GameTile game={gameCard}/>
         <button
           className="btn btn-outline-danger remove-btn"
           type="button"
-          onClick={() => handleRemoveGame(game.id)}
+          onClick={handleRemoveGame}
+          value={game.id}
         >
           Remove
         </button>
@@ -209,10 +211,6 @@ function ProfilePage(props) {
           <p className="header-number">{playedGames.length}</p>
           <p>Games</p>
         </div>
-        {/* <div className="col">
-          <p className="header-number">4</p>
-          <p>Reviews</p>
-        </div> */}
         <div className="col">
           <p className="header-number">{comments.length}</p>
           <p>Comments</p>
