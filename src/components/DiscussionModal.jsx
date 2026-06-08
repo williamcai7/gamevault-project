@@ -61,9 +61,9 @@ function DiscussionModal({ show, onHide, gameId }) {
   }
 
   return (
-    <Modal show={show} onHide={onHide}>
+    <Modal show={show} onHide={onHide} aria-labelledby="create-discussion-modal-title">
       <Modal.Header closeButton>
-        <Modal.Title>Create Discussion</Modal.Title>
+        <div id="create-discussion-modal-title">Create Discussion</div>
       </Modal.Header>
 
       <Modal.Body>
