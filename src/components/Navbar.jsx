@@ -19,7 +19,7 @@ function Navbar(props) {
       </Link>
 
       <header className="site-title">
-        <Link to="/">Game Vault</Link>
+        <Link to="/">GameVault</Link>
       </header>
 
 
