@@ -624,8 +624,8 @@ nav a {
 
 /* Nav bar */
 
-/* Small screens (≥598px) */
-@media (min-width: 598px) {
+/* Small screens (≥576px) */
+@media (min-width: 576px) {
   #hamburger-menu {
     display: none;
   }
@@ -707,7 +707,7 @@ nav a {
 
 /* Home page */
 
-@media (min-width: 598px) {
+@media (min-width: 576px) {
   .games-grid {
     grid-template-columns: repeat(3, 1fr);
   }
