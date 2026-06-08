@@ -4,7 +4,7 @@
       "id": 0,
       "name": "Cyberpunk 2077",
       "price": 59.99,
-      "background_image": "https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg",
+      "background_image": "https://cdna.artstation.com/p/assets/images/images/033/037/886/large/artur-tarnowski-malemain.jpg?1608208334",
       "genres": [
         {
           "name": "Action"
@@ -125,7 +125,7 @@
       "id": 1,
       "name": "Elden Ring",
       "price": 59.99,
-      "background_image": "https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg",
+      "background_image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1767883716",
       "genres": [
         {
           "name": "Action"
@@ -196,7 +196,7 @@
       "id": 2,
       "name": "Persona 5 Royal",
       "price": 59.99,
-      "background_image": "https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg",
+      "background_image": "https://images.steamusercontent.com/ugc/2019355369832417157/0589A1EE3E6E97247D21B72A5DBB8E25ECAC171F/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false",
       "genres": [
         {
           "name": "RPG"
@@ -271,7 +271,7 @@
       "id": 3,
       "name": "Hollow Knight",
       "price": 14.99,
-      "background_image": "https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg",
+      "background_image": "https://images3.alphacoders.com/806/806257.jpg",
       "genres": [
         {
           "name": "Metroidvania"
@@ -349,7 +349,7 @@
       "id": 4,
       "name": "Final Fantasy VII: Remake",
       "price": 39.99,
-      "background_image": "https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png",
+      "background_image": "https://fyre.cdn.sewest.net/ffvii-hub/65f38f10b037c708f209a6ad/ffvii_intergrade_16x9-2074883305243986.jpg",
       "genres": [
         {
           "name": "RPG"
@@ -413,7 +413,7 @@
       "id": 5,
       "name": "The Witcher 3: Wild Hunt",
       "price": 39.99,
-      "background_image": "https://upload.wikimedia.org/wikipedia/en/0/0c/Witcher_3_cover_art.jpg",
+      "background_image": "https://4kwallpapers.com/images/wallpapers/the-witcher-3-wild-2880x1800-14031.jpg",
       "genres": [
         {
           "name": "RPG"
@@ -486,7 +486,7 @@
       "id": 6,
       "name": "God of War (2018)",
       "price": 49.99,
-      "background_image": "https://upload.wikimedia.org/wikipedia/en/a/a7/God_of_War_4_cover.jpg",
+      "background_image": "https://image.api.playstation.com/vulcan/img/rnd/202010/2217/LsaRVLF2IU2L1FNtu9d3MKLq.jpg",
       "genres": [
         {
           "name": "Action"
@@ -545,7 +545,7 @@
       "id": 7,
       "price": 59.99,
       "name": "The Legend of Zelda: Breath of the Wild",
-      "background_image": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg",
+      "background_image": "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000000025/7137262b5a64d921e193653f8aa0b722925abc5680380ca0e18a5cfd91697f58",
       "genres": [
         {
           "name": "Action"
@@ -604,7 +604,7 @@
       "id": 8,
       "name": "Halo Infinite",
       "price": 59.99,
-      "background_image": "https://upload.wikimedia.org/wikipedia/en/1/14/Halo_Infinite.png",
+      "background_image": "https://i.redd.it/4klrew7nqec51.jpg",
       "genres": [
         {
           "name": "FPS"
@@ -663,7 +663,7 @@
       "id": 9,
       "name": "Skyrim",
       "price": 39.99,
-      "background_image": "https://upload.wikimedia.org/wikipedia/en/1/15/The_Elder_Scrolls_V_Skyrim_cover.png",
+      "background_image": "https://external-preview.redd.it/skyrim-wallpaper-for-1920x1080-screens-v0-yYnwOgz_KYsVJZ7i6_SOfhzrSCVBPjRVi-_kciWELFc.jpg?auto=webp&s=4b7517955a853732edb96eb8f1cc77400c2f7bb3",
       "genres": [
         {
           "name": "RPG"
