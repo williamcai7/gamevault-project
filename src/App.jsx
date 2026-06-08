@@ -13,7 +13,7 @@ import DiscussionPage from './components/DiscussionPage';
 
 import gameData from "./data/10games.json";
 
-import { getDatabase, ref, onValue, set } from 'firebase/database';
+import { getDatabase, ref, onValue, update } from 'firebase/database';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
 
 function App(props) {
@@ -29,7 +29,7 @@ function App(props) {
         
         //store name and email using UID as key
         const db = getDatabase()
-        set(ref(db, `users/${firebaseUser.uid}`), {
+        update(ref(db, `users/${firebaseUser.uid}`), {
           displayName: firebaseUser.displayName,
           email : firebaseUser.email
         })

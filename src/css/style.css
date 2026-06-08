@@ -455,7 +455,11 @@ nav a {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.form-select {
+  margin-bottom: 0.2rem;
 }
 
 /* Comment Thread */

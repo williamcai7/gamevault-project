@@ -95,7 +95,7 @@ function ProfilePage(props) {
     const commentsRef = ref(db, `comments/${uid}`);
 
     push(commentsRef, {
-      author: props.currentUser ? props.currentUser.displayName : "Anonymous",
+      author: currentUser ? currentUser.displayName : "Anonymous",
       timestamp: new Date().toLocaleDateString(),
       text: commentText,
     });
@@ -209,12 +209,12 @@ function ProfilePage(props) {
           <p className="header-number">{playedGames.length}</p>
           <p>Games</p>
         </div>
-        <div className="col">
+        {/* <div className="col">
           <p className="header-number">4</p>
           <p>Reviews</p>
-        </div>
+        </div> */}
         <div className="col">
-          <p className="header-number">5</p>
+          <p className="header-number">{comments.length}</p>
           <p>Comments</p>
         </div>
       </div>
