@@ -135,7 +135,7 @@ function DiscussionPage() {
       )}
 
       <form onSubmit={handleReplySubmit}>
-        <h3>Add Reply</h3>
+        <h2>Add Reply</h2>
 
         <label htmlFor="reply-text" className="visually-hidden">
           Write a reply

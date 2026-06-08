@@ -338,7 +338,7 @@ function GamePage({ games }) {
               Please <Link to="/signin">sign in</Link> to write a review.
             </p>
           )}
-          
+
           <label htmlFor="review-text" className="visually-hidden">
             Add a review
           </label>
