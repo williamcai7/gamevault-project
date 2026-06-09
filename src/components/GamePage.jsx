@@ -225,12 +225,6 @@ function GamePage({ games }) {
   function handleDiscussionModalOpen() {
     const currentUser = getAuth().currentUser;
 
-    if (!currentUser) {
-      alert("Please sign in to start a discussion.");
-      navigate("/signin");
-      return;
-    }
-
     setShowDiscussionModal(true);
   }
 
@@ -368,10 +362,15 @@ function GamePage({ games }) {
       {/* Discussion */}
       <section className="discussion">
         <h2>Discussion Board</h2>
-
+        {!currentUser && (
+          <p className="alert alert-warning">
+            Please <Link to="/signin">sign in</Link> to start a discussion.
+          </p>
+        )}
         <button
           className="btn btn-dark w-100 mb-2"
           onClick={handleDiscussionModalOpen}
+          disabled={!currentUser}
         >
           Start a Discussion
         </button>
