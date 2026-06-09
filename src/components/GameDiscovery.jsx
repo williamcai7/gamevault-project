@@ -1,19 +1,7 @@
 import React, { useState, useEffect } from "react";
-import gamesJson from '../data/10games.json';
+// import gamesJson from '../data/10games.json';
 import GameTile from "./GameTile";
-
-
-
-const GAMES_DATA = gamesJson.games.map(game => ({
-  id: game.id,
-  title: game.name,
-  genre: game.genres.map(g => g.name).join(' · '),
-  rating: game.rating,
-  reviewCount: game.reviews_count,
-  img: game.background_image,
-  price: game.price,   // add this line
-  summary: game.summary,
-}));
+import { getDatabase, ref, onValue } from "firebase/database";
 
 // Just tack on whatever genre or question type needed.
 // Chain questions by having keys as answer choices
@@ -45,10 +33,10 @@ const QuestionsBank = {
   },
 };
 
-function filterGames(answers) {
+function filterGames(answers, gamesData) {
   const terms = answers.map((a) => a.answer.toLowerCase());
 
-  return GAMES_DATA.filter((game) => {
+  return gamesData.filter((game) => {
     const genre = game.genre.toLowerCase();
     const summary = game.summary.toLowerCase();
 
@@ -91,7 +79,7 @@ function RenderContent(props) {
       )
     }
 
-    const results = filterGames(props.answers);
+    const results = filterGames(props.answers, props.gamesData);
     // until we can filter a db for tags
 
     const list = props.answers.map((a) => a.answer).join(" -> ");
@@ -122,7 +110,35 @@ function RenderContent(props) {
 export default function GameDiscovery() {
   const [currKey, setCurrKey] = useState('start');
   const [answers, setAnswers] = useState([]);
+  const [gamesData, setGamesData] = useState([]);
   const currQuestion = QuestionsBank[currKey];
+
+    useEffect(() => {
+    const db = getDatabase();
+    const gamesRef = ref(db, 'games');
+
+    const unregister = onValue(gamesRef, (snapshot) => {
+    const data = snapshot.val();
+
+      const mapped = data.map((game) => ({
+        id: game.id,
+        title: game.name,
+        genre: game.genres ? game.genres.map(g => g.name).join(', ') : '',
+        rating: game.rating,
+        reviewCount: game.reviews_count,
+        img: game.background_image,
+        price: game.price,
+        summary: game.summary,
+      }));
+      setGamesData(mapped);
+  });
+
+  function cleanup() {
+    unregister();
+  }
+
+    return cleanup;
+  }, []);
   
   const handleAnswer = (answer) => {
     setAnswers((prev) => [...prev, { question: currQuestion.label, answer }]);
@@ -161,7 +177,8 @@ export default function GameDiscovery() {
         <div className="col-lg-7 col-md-9">
           <h1 className="text-center">Game Discovery Survey</h1>
           <RenderContent currKey={currKey} currQuestion={currQuestion} 
-          answers={answers} onAnswer={handleAnswer} onBack={handleBack} onRestart={handleRestart}/>
+          answers={answers} 
+          gamesData={gamesData} onAnswer={handleAnswer} onBack={handleBack} onRestart={handleRestart}/>
         </div>
       </div>
     </main>
