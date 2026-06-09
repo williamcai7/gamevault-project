@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, Link } from "react-router";
 import { useEffect, useState } from "react";
 import { getDatabase, ref, onValue, push } from "firebase/database";
 import { getAuth } from "firebase/auth";
