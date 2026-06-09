@@ -40,8 +40,8 @@ export default function ContactUsPage() {
 
       <form className="contact-form container">
         <h2>Contact Form</h2>
-        {status === "success" && <p style={{ color: "green" }}>Message sent!</p>}
-        {status === "error" && <p style={{ color: "red" }}>Something went wrong, please try again.</p>}
+        {status === "success" && <p className="success">Message sent!</p>}
+        {status === "error" && <p className="error">Something went wrong, please try again.</p>}
 
         <div className="mb-3">
           <label htmlFor="email" className="form-label">Email address</label>
