@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, Link } from "react-router";
 import { useEffect, useState } from "react";
 import { getDatabase, ref, onValue, push } from "firebase/database";
 import { getAuth } from "firebase/auth";
@@ -130,7 +130,7 @@ function DiscussionPage() {
 
       {!currentUser && (
         <div className="alert alert-warning">
-          Please sign in to reply to this discussion.
+          Please <Link to="/signin">sign in</Link> in to reply to this discussion.
         </div>
       )}
 
