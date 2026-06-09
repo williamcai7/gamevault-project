@@ -9,7 +9,11 @@ hr {
   border-color: black;
 }
 
-body {
+main {
+  flex: 1;
+}
+
+.app-wrapper{
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -602,6 +606,14 @@ nav a {
 .contact-form {
   max-width: 560px;
   margin: 2rem auto;
+}
+
+.contact-form .success{
+  color: green;
+}
+
+.contact-form .error{
+  color: red;
 }
 
 /* Footer */
