@@ -129,6 +129,16 @@ function HomePage() {
     </button>
   ));
 
+  const ratingButtons = [0, 4, 4.5, 4.8].map(r => (
+    <button
+      key={r}
+      className={`rating-btn ${minRating === r ? 'active' : ''}`}
+      onClick={() => setMinRating(r)}
+    >
+      {r === 0 ? 'Any' : `⭐ ${r}+`}
+    </button>
+  ));
+
   return (
     <main>
 
@@ -169,15 +179,7 @@ function HomePage() {
           <div className="filter-group">
             <label>Min Rating</label>
             <div className="rating-btns">
-              {[0, 4, 4.5, 4.8].map(r => (
-                <button
-                  key={r}
-                  className={`rating-btn ${minRating === r ? 'active' : ''}`}
-                  onClick={() => setMinRating(r)}
-                >
-                  {r === 0 ? 'Any' : `⭐ ${r}+`}
-                </button>
-              ))}
+              {ratingButtons}
             </div>
           </div>
 
