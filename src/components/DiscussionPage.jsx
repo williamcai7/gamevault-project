@@ -130,7 +130,7 @@ function DiscussionPage() {
 
       {!currentUser && (
         <div className="alert alert-warning">
-          Please sign in to reply to this discussion.
+          Please <Link to="/signin">sign in</Link> in to reply to this discussion.
         </div>
       )}
 
