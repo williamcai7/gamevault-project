@@ -60,7 +60,7 @@ nav a {
 }
 
 #nav-links {
-  display: flex;
+  display: hidden;
   gap: 0.5rem;
   margin-left: 0rem;
 }
