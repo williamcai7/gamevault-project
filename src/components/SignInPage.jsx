@@ -37,10 +37,13 @@ export default function SignInPage(props) {
     credentialHelper: 'none'
   }
    return (
-    <div className="card bg-light">
-      <div className="container card-body">
-        <StyledFirebaseAuth  uiConfig={configObj} firebaseAuth={auth} />
+    <main>
+      <div className="card bg-light">
+        <div className="container card-body">
+          <StyledFirebaseAuth  uiConfig={configObj} firebaseAuth={auth} />
+        </div>
       </div>
-    </div>
+      
+    </main>
   )
 }
