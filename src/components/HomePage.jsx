@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import GameTile from './GameTile';
 
 import gamesJson from '../data/10games.json';
+
 const GAMES_DATA = gamesJson.games.map(game => ({
   id: game.id,
   title: game.name,
@@ -85,6 +86,24 @@ function HomePage() {
   const [minRating, setMinRating] = useState(0);
   const [maxPrice, setMaxPrice] = useState(70);
 
+  const handleSearchChange = (event) => {
+  setSearchQuery(event.target.value);
+  };
+
+  const handleMaxPriceChange = (event) => {
+  setMaxPrice(+event.target.value);
+};
+
+  const handleToggleFilters = () => {
+  setShowFilters((v) => !v);
+};
+
+  const handleClearFilters = () => {
+  setSelectedGenres(new Set());
+  setMinRating(0);
+  setMaxPrice(70);
+  };
+
   const ALL_GENRES = useMemo(() => [
   ...new Set(GAMES_DATA.flatMap(g => g.genre.split(' · ')))
   ], []);
@@ -139,6 +158,8 @@ function HomePage() {
     </button>
   ));
 
+
+
   return (
     <main>
 
@@ -157,11 +178,11 @@ function HomePage() {
 
       {/* search bar */}
       <div className="home-search-strip">
-        <input type="text" placeholder="Search games..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
+        <input type="text" placeholder="Search games..." value={searchQuery} onChange={handleSearchChange} />
         <button className="search-btn">
           <i className="fa-solid fa-magnifying-glass"></i>
         </button>
-        <button className={`filter-btn ${showFilters ? 'active' : ''}`} onClick={() => setShowFilters(v => !v)}>
+        <button className={`filter-btn ${showFilters ? 'active' : ''}`} onClick={handleToggleFilters}>
           <i className="fa-solid fa-sliders"></i> Filter
         </button>
       </div>
@@ -190,12 +211,12 @@ function HomePage() {
               type="range"
               min="0" max="70" step="5"
               value={maxPrice}
-              onChange={e => setMaxPrice(+e.target.value)}
+              onChange={handleMaxPriceChange}
             />
           </div>
 
           {/* Clear */}
-          <button onClick={() => { setSelectedGenres(new Set()); setMinRating(0); setMaxPrice(70); }}>
+          <button onClick={handleClearFilters}>
             Clear Filters
           </button>
 
